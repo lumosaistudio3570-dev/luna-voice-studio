@@ -1,0 +1,28 @@
+name: Đọc bằng bản Mac
+on:
+  workflow_dispatch:
+    inputs:
+      tep: { description: 'Tệp trong kho, mỗi dòng: tên tệp|giọng|câu', default: 'tests/doc-mac.txt' }
+permissions: { contents: read }
+jobs:
+  doc:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-26, macos-15-intel] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - env: { TEP: '${{ inputs.tep }}' }
+        run: |
+          mkdir -p ra; sw_vers; uname -m
+          while IFS='|' read -r ten giong cau; do
+            [ -n "$ten" ] || continue
+            printf '%s' "$cau" > "ra/$ten.txt"
+            python voice_main.py --doc "ra/$ten.txt" --giong "$giong" --ra "ra/$ten.wav" < /dev/null || echo "HONG $ten"
+          done < "$TEP"
+          ls -la ra
+      - uses: actions/upload-artifact@v4
+        with: { name: "doc-${{ matrix.os }}", path: ra, retention-days: 7 }

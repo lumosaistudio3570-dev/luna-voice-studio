@@ -1,0 +1,9 @@
+ba1|Heart|Hello, my dear old friend! How have you been?
+ba2|Zundamon|こんにちは！おじいさん、お元気ですか？
+ba3|Đoan Trang|Ông Máy Chiếu, đấy à?
+ba4|Đoan Trang|Ông ăn cơm chưa?
+ba5|Đoan Trang|Thế thì ăn đi. Để nguội, là tôi mắng đấy.
+ba6|Đoan Trang|Đây là đài của nhà mình. Còn mười giây nữa, là sang năm mới.
+ba7|Đoan Trang|Chúc mừng năm mới! Chúc nhà ai, cũng có người chờ cơm.
+ba8|Đoan Trang|Khoan đã. Có đài lạ, đang phát sóng.
+ba9|Đoan Trang|Phát giọng, của cậu LUMOS.
