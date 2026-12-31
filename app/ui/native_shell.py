@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from urllib.parse import urlencode
 from pathlib import Path
 from threading import RLock
@@ -107,6 +108,10 @@ class NativeDesktopShell:
             easy_drag=False,
             background_color="#020b18" if self.app_mode == "voice" else "#050713",
         )
+        if sys.platform == "darwin":
+            # evaluate_js wraps every script in eval(), which the page's CSP forbids in WKWebView.
+            # The only caller is pywebview's own "return value to JavaScript" step; run it as plain script.
+            window.evaluate_js = lambda script, callback=None: window.run_js(script)
         self._window = window
         with self._lock:
             self._running = True

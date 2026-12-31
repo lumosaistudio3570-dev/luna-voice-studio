@@ -1,6 +1,26 @@
 (() => {
   const LUNA = window.LUNA = window.LUNA || {};
 
+  // WKWebView (macOS) applies this page's CSP to scripts injected by pywebview, and pywebview builds
+  // its API with new Function(). Build the same API with closures there, so the CSP stays strict.
+  let native = window.pywebview;
+  const withoutEval = p => {
+    if (!p || p.platform !== 'cocoa') return p;
+    p._createApi = list => list.forEach(({ func }) => {
+      const path = func.split('.'), name = path.pop();
+      const owner = path.reduce((o, k) => (o[k] = o[k] || {}), p.api);
+      p._returnValuesCallbacks[func] = {};
+      owner[name] = (...args) => {
+        const id = String(Math.random()).substring(2);
+        const promise = new Promise((resolve, reject) => p._checkValue(func, resolve, reject, id));
+        p._jsApiCallback(func, args, id);
+        return promise;
+      };
+    });
+    return p;
+  };
+  Object.defineProperty(window, 'pywebview', { configurable: true, get: () => native, set: value => { native = withoutEval(value); } });
+
   function api() {
     return window.pywebview && window.pywebview.api ? window.pywebview.api : null;
   }

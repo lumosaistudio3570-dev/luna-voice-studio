@@ -4,7 +4,9 @@ import json
 import shutil
 import urllib.request
 import os
+import platform
 import subprocess
+import sys
 import uuid
 import unicodedata
 from pathlib import Path
@@ -15,7 +17,7 @@ from ...core.process_manager import JsonLineWorker, performance_worker_env
 from ...core.paths import CACHE, PREVIEWS, RESOURCES, RUNTIMES
 
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
-AUTO_RUNTIME = os.name == "nt" or __import__("sys").platform == "darwin"
+AUTO_RUNTIME = os.name == "nt" or sys.platform == "darwin"
 VIENEU_SDK_VERSION = "3.2.5"
 # Phiên bản thư viện đã chạy đúng với VieNeu 3.2.5. Không để pip tự lấy bản mới nhất:
 # tokenizers 1.0 (12/2026) bỏ Tokenizer.encode nên máy cài mới không dùng được giọng nào.
@@ -23,6 +25,9 @@ VIENEU_PINS = (
     "tokenizers==0.23.3", "onnxruntime==1.32.0", "numpy==2.5.5", "huggingface_hub==2.6.0",
     "librosa==1.0.1", "soundfile==0.14.0", "soxr==1.2.0", "PyYAML==6.0.4", "gradio==6.33.0", "perth==1.0.0",
 )
+if platform.system() == "Darwin" and platform.machine().lower() == "x86_64":
+    # onnxruntime no longer ships wheels for Intel Macs after 1.23.2.
+    VIENEU_PINS = tuple("onnxruntime==1.23.2" if p.startswith("onnxruntime==") else p for p in VIENEU_PINS)
 
 
 def _short_label(value):

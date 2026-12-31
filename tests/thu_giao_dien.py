@@ -30,23 +30,30 @@ def drive(shell):
         until = time.time() + 90
         while time.time() < until and not (shell._window and shell._window.events.loaded.is_set()):
             time.sleep(0.5)
-        js = shell._window.evaluate_js
-        time.sleep(8)
+        run = shell._window.run_js
+
+        def js(expr):  # run_js: không dùng eval, đúng như lớp bảo mật (CSP) của trang yêu cầu
+            raw = run("JSON.stringify(%s)" % expr)
+            return json.loads(raw) if isinstance(raw, str) else raw
+
+        time.sleep(4)
+        shot("0-man-hinh-chao")
+        js("(document.getElementById('oceanWelcomeSkip')||[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Bỏ qua'))||{click(){}}).click()")
+        time.sleep(12)
         shot("1-mo-ung-dung")
-        RESULT["tieu_de"] = js("document.title")
+        RESULT["cau_noi"] = js("LUNA.bridgeReady()")
         RESULT["nut"] = js("document.querySelectorAll('button').length")
-        RESULT["duong_dan"] = js("location.href.split('#')[0]")
-        js("""window.__thu={};window.pywebview.api.voice_catalog({provider_id:'luna_voice',limit:5})
-              .then(r=>window.__thu.catalog=JSON.stringify(r).slice(0,400)).catch(e=>window.__thu.catalog='LOI '+e)""")
+        RESULT["bao_loi"] = js("[...document.querySelectorAll('.toast,[class*=toast]')].map(x=>x.textContent.trim()).filter(Boolean).slice(0,5)")
+        run("window.__thu={};LUNA.call('voice_catalog',{provider_id:'luna_voice'}).then(r=>window.__thu.catalog=JSON.stringify(r).slice(0,300)).catch(e=>window.__thu.catalog='LOI '+e);1")
         if WAV:
-            js("""const a=document.createElement('audio');a.src=%s;a.onloadedmetadata=()=>window.__thu.audio='DOC DUOC '+a.duration;
-                  a.onerror=()=>window.__thu.audio='LOI '+(a.error&&a.error.message);a.load()""" % json.dumps(WAV.as_uri()))
+            run("""(()=>{const a=document.createElement('audio');a.src=%s;a.onloadedmetadata=()=>window.__thu.audio='DOC DUOC '+a.duration;
+                  a.onerror=()=>window.__thu.audio='LOI '+(a.error&&a.error.message);a.load();return 1})()""" % json.dumps(WAV.as_uri()))
         time.sleep(4)
         RESULT.update(js("window.__thu") or {})
         for i, label in enumerate(("Kho giọng", "Tạo audio", "Cài đặt"), 2):
             RESULT["bam " + label] = js("""(()=>{const b=[...document.querySelectorAll('button,[role=button],a')]
                 .find(x=>x.offsetParent&&x.textContent.trim().startsWith(%s));if(!b)return 'KHONG THAY';b.click();return 'DA BAM'})()""" % json.dumps(label))
-            time.sleep(4)
+            time.sleep(5)
             shot(f"{i}-{label.replace(' ', '-')}")
         shell.bridge.window_toggle_maximize()
         time.sleep(3)
@@ -70,5 +77,5 @@ window = app.services.get("desktop_shell")
 threading.Thread(target=drive, args=(window,), daemon=True).start()
 window.run()
 app.shutdown()
-ok = not RESULT.get("loi") and (not WAV or str(RESULT.get("audio", "")).startswith("DOC DUOC"))
+ok = not RESULT.get("loi") and RESULT.get("cau_noi") is True and not str(RESULT.get("catalog", "LOI")).startswith("LOI") and (not WAV or str(RESULT.get("audio", "")).startswith("DOC DUOC"))
 raise SystemExit(0 if ok else 1)
