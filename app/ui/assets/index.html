@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="vi" data-luna-ui-mode="simple">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: https:; media-src 'self' file: data: blob:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>LUNA Voice Studio V3</title>
+  <link rel="icon" href="brand/luna-v3-icon.svg" type="image/svg+xml">
+  <script src="js/ocean-welcome.js"></script>
+  <link rel="stylesheet" href="css/ocean-welcome.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/voice-studio.css">
+  <link rel="stylesheet" href="css/voice-multimode-v24.css">
+  <link rel="stylesheet" href="css/voice-v26-studio.css">
+  <link rel="stylesheet" href="css/simple-story.css">
+  <link rel="stylesheet" href="css/product-polish.css">
+  <link rel="stylesheet" href="css/community-about.css">
+  <link rel="stylesheet" href="css/v25-1-release-lock.css">
+  <link rel="stylesheet" href="css/v25-5-simple-data.css">
+  <link rel="stylesheet" href="css/v27-commercial.css">
+  <link rel="stylesheet" href="css/v28-8-smart-voice-store.css">
+  <link rel="stylesheet" href="css/v28-9-online-voice-market.css">
+  <link rel="stylesheet" href="css/translation-focus.css">
+  <link rel="stylesheet" href="css/professional-ui.css">
+  <link rel="stylesheet" href="css/galaxy-v3.css">
+  <link rel="stylesheet" href="css/voice-showcase.css">
+  <link rel="stylesheet" href="css/luna-motion.css">
+  <link rel="stylesheet" href="css/luna-scenes.css">
+  <link rel="stylesheet" href="css/luna-studio.css">
+  <link rel="stylesheet" href="css/luna-themes.css">
+</head>
+<body class="luna-focused">
+  <section id="lunaWelcome" aria-labelledby="welcomeGreeting" role="dialog" aria-modal="true" hidden>
+    <div class="ow-grid" aria-hidden="true"></div>
+    <div class="ow-horizon" aria-hidden="true"></div>
+    <div class="ow-stars" aria-hidden="true"></div>
+    <div class="ow-frame" aria-hidden="true"></div>
+    <div class="ow-content">
+      <div class="ow-emblem" aria-hidden="true">
+        <div class="ow-ring ow-ring-outer"></div><div class="ow-ring ow-ring-inner"></div>
+        <img src="brand/luna-ocean-icon.svg" width="128" height="128" alt="">
+      </div>
+      <img class="ow-wordmark" src="brand/luna-ocean-wordmark.svg" width="210" height="82" alt="LUNA">
+      <div class="ow-product">VOICE STUDIO</div>
+      <div class="ow-edition"><span></span> OCEAN BLUE PREMIUM <span></span></div>
+      <h1 id="welcomeGreeting">Chào mừng bạn đến với LUNA!</h1>
+      <p id="welcomeWish">Chúc bạn một ngày tràn đầy cảm hứng và sáng tạo.</p>
+      <div class="ow-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div id="welcomeStatus" role="status" aria-live="polite">Đang chuẩn bị giao diện…</div>
+    </div>
+    <div class="ow-footer"><span id="welcomeVersion">V3</span><button id="welcomeSkip" type="button">Bỏ qua <span aria-hidden="true">→</span></button></div>
+  </section>
+  <div class="background-stack" aria-hidden="true">
+    <div class="background-default"></div>
+    <div class="background-image" id="backgroundImage"></div>
+    <video class="background-video" id="backgroundVideo" muted loop autoplay playsinline></video>
+    <div class="background-vignette"></div>
+    <div class="background-noise"></div>
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <header class="titlebar pywebview-drag-region" id="titlebar">
+      <div class="brand-lockup">
+        <img class="galaxy-brand-icon" src="brand/luna-v3-icon.svg" alt="" width="42" height="42">
+        <div>
+          <div class="brand-name"><img class="galaxy-wordmark" src="brand/luna-v3.svg" alt="LUNA"><strong>VOICE STUDIO <span class="galaxy-version">V3</span></strong></div>
+          <div class="brand-subtitle">Text to Speech</div>
+        </div>
+      </div>
+
+      <div class="titlebar-center">
+        <button class="workspace-pill shine-control no-drag" id="workspaceButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 6.4h6l1.7 2H20a1.8 1.8 0 0 1 1.8 1.8v7.4a2 2 0 0 1-2 2H4.2a2 2 0 0 1-2-2V8.2a1.8 1.8 0 0 1 1.6-1.8Z"/></svg>
+          <span class="workspace-label">Workspace</span>
+          <span class="workspace-name" id="workspaceName">Đang tải...</span>
+        </button>
+      </div>
+
+      <div class="titlebar-actions no-drag">
+        <div class="system-chip" title="Trạng thái hệ thống"><span class="status-dot online"></span><span>HỆ THỐNG</span></div>
+        <button class="icon-button shine-control" id="notificationButton" aria-label="Thông báo" title="Thông báo">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span class="notification-dot"></span>
+        </button>
+        <button class="window-button" id="minimizeButton" aria-label="Thu nhỏ" title="Thu nhỏ"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button class="window-button" id="maximizeButton" aria-label="Phóng to" title="Phóng to"><svg viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx=".8"/></svg></button>
+        <button class="window-button close" id="closeButton" aria-label="Đóng LUNA" title="Đóng LUNA"><svg viewBox="0 0 12 12"><path d="m2.5 2.5 7 7m0-7-7 7"/></svg></button>
+      </div>
+    </header>
+
+    <aside class="sidebar glass-panel">
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="pro-nav-label">LÀM VIỆC</div>
+        <button class="nav-item active" data-view="overview" type="button"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="nav-copy"><strong>Tổng quan</strong></span></button>
+        <button class="nav-item shine-control" data-view="voice" type="button" title="Voice Studio · Alt+2"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12M9 9l11-2M6.5 20A2.5 2.5 0 1 1 4 17.5 2.5 2.5 0 0 1 6.5 20Zm11 0a2.5 2.5 0 1 1-2.5-2.5A2.5 2.5 0 0 1 17.5 20Z"/></svg></span><span class="nav-copy"><strong>Tạo audio</strong><small>Giọng đọc & audio</small></span><span class="nav-index">02</span></button>
+      </nav>
+
+      <div class="pro-work-tools"><button class="tool-row" id="proQueue" type="button">☰ <span>Hàng đợi</span></button><button class="tool-row" id="proOutputs" type="button">▱ <span>Thành phẩm</span></button></div><div class="sidebar-spacer"></div>
+      <div class="sidebar-tools"><div class="pro-nav-label">HỆ THỐNG</div><button class="tool-row" id="proEngines" type="button">⚙ <span>Engine &amp; Model</span></button>
+        <button class="tool-row shine-control" data-drawer="queue" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span><span>Hàng đợi</span><span class="count-pill" id="queueCount">0</span></button>
+
+        <button class="tool-row shine-control" data-drawer="settings" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8-3.5-2.1-1.1.2-2.4-2.3-1.3-1.9 1.4L12 6.5l-1.9 2.1-1.9-1.4-2.3 1.3.2 2.4L4 12l2.1 1.1-.2 2.4 2.3 1.3 1.9-1.4 1.9 2.1 1.9-2.1 1.9 1.4 2.3-1.3-.2-2.4Z"/></svg></span><span>Cài đặt</span></button>
+        <button class="tool-row shine-control" data-drawer="community" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-9.2-9C1.1 8.2 3.1 5 6.5 5c2 0 3.4 1.1 4.3 2.3C11.7 6.1 13.1 5 15.1 5c3.4 0 5.4 3.2 3.7 7-2.2 4.6-6.8 9-6.8 9Z"/></svg></span><span>Cộng đồng & Giới thiệu</span></button>
+        <button class="tool-row shine-control" data-drawer="diagnostics" type="button"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 18h3l2-5 3 7 3-10 2 8h3M4 4v16h16"/></svg></span><span>Kiểm tra hệ thống</span></button>
+      </div>
+      <div class="profile-card">
+        <div class="profile-orb">L</div><div class="profile-copy"><strong>LUNA Workspace</strong><small id="versionLabel">v0.25.5</small></div><span class="status-dot online"></span>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <section class="view active pro-overview" data-view-panel="overview">
+<div class="lm-hero" id="lmHero" data-lm-reveal>
+  <div class="lm-hero-media" aria-hidden="true"><div class="lm-hero-slide"></div><div class="lm-hero-slide"></div></div>
+  <div class="lm-hero-shade" aria-hidden="true"></div>
+  <div class="lm-hero-copy">
+    <span class="lm-kicker"><i aria-hidden="true"></i>LUNA VOICE STUDIO</span>
+    <h1 class="lm-hero-title"><span class="lm-line"><span>Biến văn bản thành</span></span><span class="lm-line"><span><em>giọng nói</em> sống động</span></span></h1>
+    <p class="lm-hero-sub">Một giọng đọc hoặc cả câu chuyện nhiều nhân vật. Chọn giọng, dán văn bản, nhận audio trong vài giây.</p>
+    <div class="lm-hero-cta"><button class="lm-btn primary" id="lmHeroCreate" type="button">Tạo audio ngay <span aria-hidden="true">→</span></button><button class="lm-btn ghost" id="lmHeroStore" type="button">Khám phá kho giọng</button></div>
+  </div>
+  <div class="lm-hero-eq" id="lmHeroEq" aria-hidden="true"></div>
+  <div class="lm-hero-foot"><div class="lm-hero-dots" id="lmHeroDots" aria-hidden="true"></div><small class="lm-credit" id="lmHeroCredit"></small></div>
+</div>
+<div class="pro-metrics lm-metrics"><article data-lm-reveal><span class="lm-metric-icon" aria-hidden="true">♫</span><small>Giọng đã tải</small><strong id="proVoices">—</strong></article><article data-lm-reveal><span class="lm-metric-icon" aria-hidden="true">◎</span><small>Bộ giọng khả dụng</small><strong id="proProviders">—</strong></article><article data-lm-reveal><span class="lm-metric-icon" aria-hidden="true">↻</span><small>Đang xử lý (gần đây)</small><strong id="proRunning">—</strong></article><article data-lm-reveal><span class="lm-metric-icon" aria-hidden="true">✓</span><small>Hoàn thành (gần đây)</small><strong id="proDone">—</strong></article></div>
+<h2 data-lm-reveal>Thao tác nhanh</h2><div class="pro-quick lm-quick"><button id="proVoice" class="lm-tile" data-media="voice" data-lm-reveal type="button"><span class="lm-tile-media" aria-hidden="true"></span><span class="lm-tile-copy"><small>01 · TẠO AUDIO</small><strong>Tạo giọng đọc</strong><span>Chuyển văn bản thành audio</span></span><span class="lm-tile-arrow" aria-hidden="true">→</span></button><button id="proLibrary" class="lm-tile" data-media="store" data-lm-reveal type="button"><span class="lm-tile-media" aria-hidden="true"></span><span class="lm-tile-copy"><small>02 · KHO GIỌNG</small><strong>Kho giọng</strong><span>Chọn, tải và nhân bản giọng</span></span><span class="lm-tile-arrow" aria-hidden="true">→</span></button></div>
+<div class="pro-section-head" data-lm-reveal><h2>Tác vụ gần đây</h2><button class="secondary-button compact" id="proRefresh" type="button">Làm mới</button></div><div id="proJobs" aria-live="polite">Đang tải dữ liệu…</div><p id="proStatus" role="status"></p></section>
+
+      <section class="view voice-view" data-view-panel="voice">
+        <div class="workspace-header voice-header">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span>LUNA VOICE STUDIO</div><h1>Chọn kịch bản → chọn giọng → <span>Tạo Voice.</span></h1><p>Dán văn bản, chọn giọng, tạo audio.</p></div>
+          <div class="voice-header-badges"><span class="metric-badge neutral" id="voiceProviderStatus">LOADING</span><span class="metric-badge ready">VOICE CORE</span><span class="metric-badge ready">SHARED</span><span class="metric-badge ready">PORTABLE</span></div>
+        </div>
+
+        <details class="glass-card pro-voice-provider"><summary>Nguồn giọng (nâng cao)</summary><label><span>Engine / nguồn giọng</span><select id="voiceProviderSelect"><option value="luna_voice">LUNA Voice Library</option></select></label></details>
+        <section class="glass-card pro-project-audio" id="voiceOutputSettings">
+          <div class="pro-section-head"><h2>Thư mục lưu audio</h2><div class="pro-audio-actions"><button class="secondary-button compact" id="voiceChooseOutputFolder" type="button">Đổi thư mục</button><button class="secondary-button compact" id="voiceOpenSaveFolder" type="button">Mở thư mục</button></div></div>
+          <p id="voiceOutputPath" role="status">Đang đọc vị trí lưu…</p>
+        </section>
+        <section class="voice-v2-source glass-card" id="voiceSourceSection">
+          <div class="voice-v2-heading"><div><span class="eyebrow">1 · CHỌN NỘI DUNG</span><h2>Văn bản cần đọc</h2><p>Dán văn bản hoặc chọn file từ máy tính.</p></div><span class="metric-badge neutral" id="voiceSourceBadge">CHƯA CHỌN</span></div>
+          <div class="voice-source-tabs" role="tablist">
+            <button class="voice-source-tab active" data-voice-source="paste" type="button">Dán văn bản</button>
+            <button class="voice-source-tab" data-voice-source="file" type="button">Chọn file</button>
+          </div>
+          <div class="voice-source-panel" data-voice-source-panel="file" hidden>
+            <div class="voice-file-drop"><div><strong id="voiceFileName">Chưa chọn file</strong><p id="voiceFileMeta">TXT · SRT · VTT · MD</p></div><button class="primary-button compact shine-control" id="voiceChooseTextFile" type="button">Chọn file kịch bản</button></div>
+          </div>
+          <div class="voice-source-panel active" data-voice-source-panel="paste">
+            <label class="voice-paste-label"><span>Dán nội dung cần đọc</span><textarea id="voicePasteText" spellcheck="true" placeholder="Dán văn bản vào đây..."></textarea></label>
+          </div>
+        </section>
+
+        <section class="voice-mode-bar glass-card">
+          <div><span class="eyebrow">CHẾ ĐỘ LỒNG TIẾNG</span><strong>Chọn cách đọc kịch bản</strong></div>
+          <div class="voice-mode-switch">
+            <button class="voice-mode-button active" id="voiceModeSingle" type="button">🎙 Một giọng</button>
+            <button class="voice-mode-button" id="voiceModeMulti" type="button">🎭 Nhiều người đọc</button>
+            <button class="voice-mode-button" id="voiceModeMultilingual" type="button">🌐 Đa ngôn ngữ theo dòng</button>
+            <button class="voice-mode-button" id="voiceModeClone" type="button">🧬 Clone giọng · BETA</button>
+          </div>
+        </section>
+
+        <section class="voice-clone-card glass-card" id="voiceClonePanel" hidden>
+          <div class="voice-clone-head">
+            <div><div class="voice-beta-line"><span class="eyebrow">VOICE CLONE HQ · GIỌNG CỦA TÔI</span><span class="voice-beta-badge">BETA</span></div><h2>Mẫu giọng → nghe thử → đồng ý mới lưu</h2><p>Clone giọng · BETA</p></div>
+            <span class="metric-badge neutral" id="voiceCloneStatus">CHƯA CÓ MẪU</span>
+          </div>
+          <div class="voice-clone-steps">
+            <section class="voice-clone-step">
+              <div class="voice-clone-step-number">1</div>
+              <div class="voice-clone-step-body"><strong>Thêm file giọng mẫu</strong><p>Một người nói, ít tiếng ồn · WAV, MP3, M4A, FLAC</p>
+                <div class="voice-clone-file-row"><button class="primary-button compact shine-control" id="voiceCloneChooseSample" type="button">Chọn file âm thanh</button><span id="voiceCloneSampleName">Chưa chọn file</span></div>
+                <div class="voice-clone-quality" id="voiceCloneQuality" hidden><span class="metric-badge neutral" id="voiceCloneQualityBadge">ĐANG KIỂM TRA</span><div><strong id="voiceCloneQualityTitle">Chất lượng mẫu</strong></div></div>
+              </div>
+            </section>
+            <section class="voice-clone-step">
+              <div class="voice-clone-step-number">2</div>
+              <div class="voice-clone-step-body"><strong>Đặt tên và xác nhận quyền sử dụng</strong>
+                <div class="voice-clone-grid"><label><span>Tên giọng</span><input id="voiceCloneName" type="text" maxlength="80" placeholder="Ví dụ: Giọng kể của tôi"></label><label><span>Ngôn ngữ</span><select id="voiceCloneLanguage"><option value="vi">Tiếng Việt · HQ</option><option value="en">English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ru">Русский</option><option value="pt">Português</option><option value="es">Español</option><option value="it">Italiano</option></select></label></div>
+                <div class="voice-clone-mode"><label><span>Cách Clone</span><select id="voiceCloneMode"><option value="auto">🤖 Tự động · LUNA tự chọn</option><option value="fast">⚡ Clone nhanh · nhẹ máy</option><option value="hq">✨ Chất lượng cao · ưu tiên độ giống</option></select></label></div>
+                <details class="voice-clone-reference"><summary>Tăng độ chính xác với lời đang nói trong file mẫu (không bắt buộc)</summary><label><span>Lời trong file mẫu</span><textarea id="voiceCloneRefText" maxlength="4000" spellcheck="true" placeholder="Nếu biết, dán đúng lời đang được nói trong file mẫu vào đây..."></textarea></label></details>
+                <label class="voice-clone-consent"><input id="voiceCloneConsent" type="checkbox"><span id="voiceCloneConsentText">Tôi xác nhận tôi có quyền sử dụng giọng nói này và chịu trách nhiệm về việc sử dụng giọng được tạo. Tôi sẽ không sử dụng tính năng để mạo danh, lừa đảo, xâm phạm quyền của người khác hoặc thực hiện hành vi trái pháp luật.</span></label>
+              </div>
+            </section>
+            <section class="voice-clone-step">
+              <div class="voice-clone-step-number">3</div>
+              <div class="voice-clone-step-body"><strong>Nghe thử giọng clone</strong>
+                <div class="voice-clone-engine"><div><b id="voiceCloneEngineTitle">Bộ máy Clone</b><small id="voiceCloneEngineMessage">Đang kiểm tra...</small></div><button class="secondary-button compact" id="voiceCloneInstallEngine" type="button">Cài bộ Clone</button></div>
+                <div class="voice-clone-progress" id="voiceCloneEngineProgress" hidden><div class="voice-install-track"><i id="voiceCloneEngineBar"></i></div><span id="voiceCloneEngineText">Đang chuẩn bị...</span></div>
+                <label><span>Đoạn văn để nghe thử</span><textarea id="voiceCloneTestText" maxlength="1200" spellcheck="true">Xin chào. Đây là đoạn thử để tôi kiểm tra chất giọng, nhịp đọc và độ tự nhiên trước khi lưu giọng này vào thư viện.</textarea></label>
+                <button class="primary-button shine-control" id="voiceCloneTestButton" type="button" disabled>▶ TẠO & NGHE THỬ</button>
+                <div class="voice-clone-progress voice-clone-live-progress" id="voiceCloneTestProgress" hidden>
+                  <div class="voice-clone-progress-head"><div><b id="voiceCloneTestStage">ĐANG TẠO GIỌNG</b><small id="voiceCloneTestAlive">Đang chuẩn bị...</small></div><strong id="voiceCloneTestPercent">0%</strong></div>
+                  <div class="voice-install-track"><i id="voiceCloneTestBar"></i></div>
+                  <div class="voice-clone-progress-message" id="voiceCloneTestState">Đang chuẩn bị tiến trình Clone...</div>
+                  <div class="voice-clone-progress-meta"><span id="voiceCloneTestElapsed">Đã chạy 00:00</span><span id="voiceCloneTestDevice">Engine: Tự động</span></div>
+                  <button class="ghost-button compact danger voice-clone-test-cancel" id="voiceCloneTestCancel" type="button">HỦY TẠO GIỌNG</button>
+                </div>
+                <div class="voice-clone-ab" id="voiceCloneAB" hidden><div><span>MẪU GỐC</span><audio id="voiceCloneSourceAudio" controls></audio></div><div><span>GIỌNG CLONE THỬ</span><audio id="voiceCloneTestAudio" controls></audio></div></div>
+              </div>
+            </section>
+            <section class="voice-clone-step">
+              <div class="voice-clone-step-number">4</div>
+              <div class="voice-clone-step-body"><strong>Bạn có muốn giữ giọng này?</strong><div class="voice-clone-final-actions"><button class="primary-button shine-control" id="voiceClonePromote" type="button" disabled>✓ THÊM GIỌNG VÀO THƯ VIỆN</button><button class="ghost-button danger" id="voiceCloneCancel" type="button" disabled>Hủy bản clone tạm</button></div></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="voice-multi-card glass-card voice-v24-panel" id="voiceMultiPanel" hidden>
+          <div class="voice-multi-head"><div><span class="eyebrow">NHIỀU NHÂN VẬT</span><h2>Phân vai và tạo audio</h2><p></p></div><span class="metric-badge neutral" id="voiceMultiStatus">SẴN SÀNG</span></div>
+          <fieldset class="v010-workflow" id="v010Workflow">
+            <div class="v010-step"><h3><b>1</b> Nhập nội dung và nhận diện người đọc</h3><p>Viết mỗi lời thoại theo mẫu <strong>Nam: Xin chào!</strong></p>
+              <div class="v010-actions"><button class="primary-button compact" id="voiceMultiAnalyze" type="button">Nhận diện nhân vật</button><button class="secondary-button compact" id="v010Example" type="button">Dùng văn bản mẫu</button><button class="secondary-button compact" id="v24PrepareManual" type="button">Tự chọn người nói</button></div>
+              <div class="v24-ai-state" id="v24AiState" role="status">Chưa phân vai. Không cần Internet.</div></div>
+            <div class="v010-step"><h3><b>2</b> Chọn giọng cho từng người</h3><p></p>
+              <div class="v010-actions"><input type="search" id="v010VoiceSearch" placeholder="Tìm giọng đã sẵn sàng…" aria-label="Tìm giọng đã sẵn sàng"><select id="v010VoiceEngine" aria-label="Lọc kho giọng"><option value="">Tất cả bộ giọng</option><option value="vieneu">VieNeu</option></select><button class="secondary-button compact" id="v010Reload" type="button">Làm mới giọng</button></div><div id="v010CatalogHint" class="v24-key-help" role="status"></div>
+              <div class="v24-speaker-list" id="v24SpeakerList"></div><button class="secondary-button compact" id="v24AddSpeaker" type="button">+ Thêm người đọc</button></div>
+            <div class="v010-step"><h3><b>3</b> Kiểm tra lời thoại</h3><p></p>
+              <div id="v24ManualHint" class="v010-ready" role="status"></div><details class="v010-bulk"><summary>Gán nhiều đoạn cùng lúc</summary><div class="v24-manual-toolbar"><select id="v24BulkSpeaker" aria-label="Gán người nói cho các đoạn đã chọn"></select><button id="v24BulkAssign" class="secondary-button compact" type="button">Gán đoạn đã chọn</button></div><div class="v24-key-help">Chọn đoạn · Shift+Click chọn nhiều · Ctrl+Z hoàn tác phân vai</div></details>
+              <div class="v24-segment-editor" id="v24SegmentEditor"><div class="voice-empty">Hãy nhận diện nhân vật ở bước 1.</div></div><div class="v24-manual-toolbar"><button id="v24PrevSegments" class="secondary-button compact" type="button">Trang trước</button><span id="v24SegmentPage"></span><button id="v24NextSegments" class="secondary-button compact" type="button">Trang sau</button></div>
+              <div id="v010PreviewState" role="status" class="v24-key-help"></div><audio id="v010PreviewAudio" controls hidden preload="none"></audio></div>
+          </fieldset>
+          <div class="voice-speaker-grid" id="voiceSpeakerGrid"><div class="voice-empty"><div><strong>Chưa có nhân vật</strong><p>Nhận diện hoặc thêm nhân vật.</p></div></div></div>
+          <details class="voice-speaker-review" id="voiceSpeakerReview" hidden><summary>Kiểm tra từng đoạn thoại <span id="voiceSpeakerReviewCount"></span></summary><div id="voiceSpeakerSegments"></div></details>
+          <div class="voice-multi-actions"><div id="v015StartHint" class="v010-ready" role="status"></div><div class="v010-actions"><button id="v015Jump" class="secondary-button compact" type="button" hidden>Đến đoạn thiếu giọng</button><button id="v015Fallback" class="secondary-button compact" type="button" hidden>Dùng giọng đã chọn cho đoạn còn thiếu</button></div><button class="primary-button shine-control" id="voiceMultiStart" type="button" disabled>Tạo audio hoàn chỉnh</button><button class="secondary-button compact" id="v010Retry" type="button" hidden>Tiếp tục / tạo lại đoạn thiếu</button><div class="voice-quick-progress" id="voiceMultiProgress" hidden><div class="voice-install-track"><i id="voiceMultiBar"></i></div><span id="voiceMultiText">Đang chuẩn bị...</span></div><audio class="voice-final-audio" id="voiceMultiAudio" controls hidden></audio><div class="voice-quick-result" id="voiceMultiResult" hidden></div><div class="voice-handoff-actions"><button id="voiceMultiOpenFolder" class="secondary-button compact" type="button">Mở thư mục audio</button><button id="voiceMultiOpenFile" class="secondary-button compact" type="button" disabled>Mở file</button></div></div>
+        </section>
+
+        <section class="voice-multi-card glass-card voice-v24-panel" id="voiceMultilingualPanel" hidden>
+          <div class="voice-multi-head"><div><span class="eyebrow">MULTILINGUAL LINE READER</span><h2>2, 3, 4… ngôn ngữ · mỗi dòng một giọng</h2></div><span class="metric-badge neutral" id="v24LangStatus">SẴN SÀNG</span></div>
+          <div class="v24-language-toolbar"><label><span>Số Speaker / ngôn ngữ</span><input id="v24LanguageCount" type="number" min="2" max="20" value="2"></label><button class="secondary-button compact" id="v26AddLanguage" type="button">+ Thêm</button><button class="ghost-button compact" id="v26RemoveLanguage" type="button">− Xóa cuối</button><button class="secondary-button compact" id="v24BuildLanguages" type="button">Tạo cấu hình</button><button class="ghost-button compact" id="v24PreviewLanguages" type="button">Kiểm tra dòng</button></div>
+          <div class="v26-studio-banner"><div><strong>🌐 Studio đa ngôn ngữ</strong></div><span class="metric-badge ready">STUDIO</span></div>
+          <div class="v24-language-slots" id="v24LanguageSlots"></div>
+          <div class="v24-language-preview" id="v24LanguagePreview"><div class="voice-empty"><div><strong>Chưa kiểm tra văn bản</strong><p>Dán/ chọn văn bản đã sắp đúng thứ tự các ngôn ngữ.</p></div></div></div>
+          <div class="voice-multi-actions"><button class="primary-button shine-control" id="v24MultilingualStart" type="button">TẠO AUDIO ĐA NGÔN NGỮ</button><div class="voice-quick-progress" id="v24MultilingualProgress" hidden><div class="voice-install-track"><i id="v24MultilingualBar"></i></div><span id="v24MultilingualText">Đang chuẩn bị...</span></div><audio class="voice-final-audio" id="v24MultilingualAudio" controls hidden></audio><div class="voice-quick-result" id="v24MultilingualResult" hidden></div></div>
+        </section>
+
+        <div class="voice-layout voice-v2-layout" id="voiceMainLayout">
+          <section class="voice-catalog-card glass-card"><!-- REAL VOICE CATALOG -->
+            <div class="voice-catalog-head"><div><span class="eyebrow">2 · CHỌN GIỌNG</span><h2>Thư viện giọng</h2><p id="voiceProviderDetail">Đang tải kho giọng…</p></div><div class="voice-provider-state"><button class="ghost-button compact" id="voiceTestProvider" type="button">Kiểm tra</button><button class="ghost-button compact" id="voiceSyncCatalog" type="button">Đồng bộ</button><button class="secondary-button compact shine-control" id="voiceRefreshCatalog" type="button">Làm mới</button></div></div>
+            <div class="voice-provider-warning" id="voiceProviderWarning" hidden>Nguồn giọng chưa sẵn sàng.</div>
+            <div class="voice-featured-row"><div class="voice-library-quick"><button class="secondary-button compact voice-featured-button active" id="voiceAllVoices" type="button">Tất cả</button><button class="secondary-button compact voice-featured-button" id="voiceFavorites" type="button">♥ Yêu thích</button><button class="secondary-button compact voice-featured-button" id="voiceSweet" type="button" title="Ứng viên theo metadata; nghe thử để chọn">Nữ dễ thương · gợi ý</button><button class="secondary-button compact voice-featured-button" id="voiceRecent" type="button">Gần đây</button><button class="secondary-button compact voice-featured-button" id="voiceMyClones" type="button">🧬 Giọng của tôi</button><button class="secondary-button compact voice-featured-button" id="voiceVietnamese" type="button">🇻🇳 Tiếng Việt</button><button class="secondary-button compact voice-featured-button" id="voiceMovieReview" type="button">🎬 Review phim</button><button class="secondary-button compact voice-featured-button" id="voiceEnglishHQ" type="button">★ English HQ</button><button class="secondary-button compact voice-featured-button" id="voiceUSWarmDeep" type="button">🇺🇸 US Trầm ấm</button></div><span>♥ là giọng bạn lưu để dùng lại nhanh. ★ là giọng LUNA đề xuất.</span></div>
+            <div class="voice-controls voice-v2-filters">
+              <div class="voice-control search"><label><span>Tìm giọng</span><input id="voiceSearch" type="search" placeholder="Ví dụ: Trung Quốc, nữ Việt Nam, trầm ấm…"></label></div>
+              <div class="voice-control"><label><span>Ngôn ngữ</span><select id="voiceLanguageFilter"><option value="">Mọi ngôn ngữ</option></select></label></div>
+              <div class="voice-control"><label><span>Accent / quốc gia</span><select id="voiceCountryFilter"><option value="">Mọi accent</option></select></label></div>
+              <div class="voice-control"><label><span>Giới tính</span><select id="voiceGenderFilter"><option value="">Mọi giới tính</option></select></label></div>
+              <div class="voice-control"><label><span>Phong cách</span><select id="voiceStyleFilter"><option value="">Mọi phong cách</option></select></label></div>
+              <div class="voice-control"><label><span>Dung lượng model</span><select id="voiceSizeFilter"><option value="">Tất cả</option><option value="0-50">Dưới 50 MB</option><option value="50-200">50–200 MB</option><option value="200-500">200–500 MB</option><option value="500-1000">500 MB–1 GB</option><option value="1000-inf">Từ 1 GB</option><option value="unknown">Chưa xác định</option></select></label></div><div class="voice-control"><label><span>Trạng thái</span><select id="voiceAvailabilityFilter"><option value="">Tất cả giọng</option><option value="available">Sẵn sàng hoặc có thể tải</option><option value="installed">Đã đạt kiểm định</option><option value="downloadable">Tải hoặc kiểm định</option></select></label></div>
+            </div>
+            <select id="voiceLocaleFilter" hidden><option value="">Mọi locale</option></select>
+            <div class="voice-catalog-actions"><span class="voice-catalog-summary" id="voiceCatalogSummary">0 voices</span><span class="voice-capability-note"></span></div><div class="voice-core-storage" id="voiceCoreStorage"><div><strong>LUNA Voice Core</strong><small id="voiceCorePath">Đang kiểm tra kho model dùng chung...</small></div><div class="voice-core-metrics"><span id="voiceCoreInstalled">0 giọng đã tải</span><span id="voiceCoreSize">0 B</span></div></div>
+            <div class="voice-catalog-grid" id="voiceCatalogGrid"><div class="voice-empty"><div><strong>Đang tải kho giọng</strong><p></p></div></div></div>
+          </section>
+
+          <aside class="voice-side">
+            <section class="voice-side-card glass-card voice-preview-card">
+              <div class="voice-card-head"><div><span class="eyebrow">GIỌNG ĐÃ CHỌN</span><h3 id="voiceSelectedName">Chưa chọn giọng</h3></div></div>
+              <div class="voice-selected-card"><strong id="voiceSelectedNameMirror">Nghe thử giọng</strong><p id="voiceSelectedMeta">Chọn một giọng để nghe thử hoặc tải về.</p></div>
+              <div class="voice-performance-simple" id="voicePerformanceSimple"><div><strong>Cảm xúc / phong cách</strong><small></small></div><select id="voicePerformancePreset"><option value="storytelling">🎬 Kể chuyện</option></select></div>
+              <details class="v26-studio-controls">
+                <summary><span><strong>Tùy chỉnh cách đọc</strong><small></small></span><span>▾</span></summary>
+                <div class="v26-studio-grid">
+                  <label class="v26-toggle"><span>Xử lý giọng</span><input id="voiceStudioMode" type="checkbox" checked></label>
+                  <label><span>Độ rõ</span><select id="voiceStudioClarity"><option value="natural">Tự nhiên</option><option value="clear" selected>Rõ chữ</option><option value="very_clear">Rất rõ</option></select></label>
+                  <label><span>Sắc thái</span><select id="voiceStudioEmotion"><option value="natural">Tự nhiên</option><option value="warm">Ấm áp</option><option value="happy">Vui</option><option value="sad">Buồn / cảm xúc</option><option value="tense">Căng thẳng</option><option value="mystery">Bí ẩn</option><option value="horror">Kinh dị</option><option value="cinematic">Điện ảnh</option><option value="review">Review</option><option value="news">Tin tức</option><option value="whisper">Thì thầm</option><option value="strong">Mạnh mẽ</option></select></label>
+                  <label><span>Cường độ <output id="voiceStudioIntensityValue">55%</output></span><input id="voiceStudioIntensity" type="range" min="0" max="100" value="55"></label>
+                  <label><span>Nghỉ cuối câu <output id="voiceSentencePauseValue">300 ms</output></span><input id="voiceSentencePause" type="range" min="80" max="1000" step="10" value="300"></label>
+                  <label><span>Nghỉ xuống đoạn <output id="voiceParagraphPauseValue">520 ms</output></span><input id="voiceParagraphPause" type="range" min="120" max="1800" step="20" value="520"></label>
+                  <label class="v26-toggle"><span>Tự đọc dấu câu</span><input id="voiceAutoPunctuation" type="checkbox" checked></label>
+                  <label class="v26-toggle"><span>Cân âm lượng</span><input id="voiceNormalizeLoudness" type="checkbox" checked></label>
+                </div>
+                
+              </details>
+              <details class="v26-studio-controls" id="voiceMastering014">
+                <summary><span><strong>Chất lượng &amp; phát âm</strong></span><span>▾</span></summary>
+                <label><span>Hoàn thiện âm thanh</span><select id="voiceMasteringProfile"><option value="off">Giữ xử lý hiện tại</option><option value="balanced">Cân bằng âm lượng từng đoạn</option><option value="narration">Thuyết minh · âm lượng rõ hơn</option></select></label>
+                <label class="v26-toggle"><span>Chuẩn hóa ký hiệu Việt / Trung</span><input id="voiceNormalizeText014" type="checkbox"></label>
+                <label><span>Từ điển phát âm (mỗi dòng: từ=cách đọc)</span><textarea id="voicePronunciation014" maxlength="16000" rows="4" placeholder="LUNA=Lu na&#10;CEO=Xi i ô"></textarea></label>
+                
+              </details>
+              <div class="voice-capabilities" id="voiceCapabilities"></div>
+              <p class="voice-capability-note" id="voiceCapabilityNote"></p>
+              <label><span>Nghe thử</span><textarea id="voicePreviewText" maxlength="600" spellcheck="true">Xin chào. Đây là bản nghe thử giọng trong LUNA Voice Studio.</textarea></label>
+              <div class="voice-preview-actions"><button class="ghost-button compact voice-favorite-main" id="voiceFavoriteButton" type="button" disabled>♡ Yêu thích</button><button class="secondary-button compact shine-control" id="voicePreviewButton" type="button" disabled>Nghe thử</button><button class="primary-button compact shine-control" id="voiceInstallButton" type="button" hidden>Tải giọng</button><button class="ghost-button compact danger" id="voiceDeleteButton" type="button" hidden>Xóa giọng</button></div>
+              <span class="voice-preview-state" id="voicePreviewState"></span>
+              <div class="voice-install-state" id="voiceInstallState" hidden><div class="voice-install-track"><i id="voiceInstallBar"></i></div><span id="voiceInstallText">Đang chuẩn bị...</span></div>
+              <audio class="voice-audio" id="voiceAudio" controls hidden></audio>
+              <select id="voiceOutputFormat" hidden><option value="wav">WAV</option></select>
+            </section>
+
+            <section class="voice-side-card glass-card voice-v2-create-card" id="voiceSingleCreateCard">
+              <div class="voice-card-head"><div><span class="eyebrow">3 · TẠO VOICE</span><h3>Tạo audio</h3></div><span class="metric-badge neutral" id="voiceQuickStatus">IDLE</span></div>
+              <div class="voice-create-summary"><span>Nội dung</span><strong id="voiceCreateSource">Chưa chọn kịch bản</strong><span>Giọng</span><strong id="voiceCreateVoice">Chưa chọn giọng</strong></div>
+              <button class="primary-button shine-control voice-create-main" id="voiceQuickStart" type="button" disabled>Tạo audio</button><p id="voiceQuickReadyHint" role="status">Nhập văn bản và chọn giọng.</p>
+              <div class="voice-quick-progress" id="voiceQuickProgress" hidden><div class="voice-install-track"><i id="voiceQuickBar"></i></div><span id="voiceQuickText">Đang chuẩn bị...</span></div>
+              <audio class="voice-final-audio" id="voiceQuickAudio" controls preload="none" hidden></audio>
+              <div class="voice-quick-result" id="voiceQuickResult" hidden></div>
+              <details class="v26-studio-controls" id="voiceBatch014">
+                <summary><span><strong>Tạo audio hàng loạt</strong><small>Mỗi tệp một audio · dùng giọng và thông số đã chọn</small></span><span>▾</span></summary>
+                <p>Tối đa 100 tệp · TXT, SRT, VTT, MD</p>
+                <button class="primary-button compact" id="voiceBatchStart014" type="button" disabled>Chọn nhiều tệp &amp; tạo</button>
+                <p id="voiceBatchStatus014" role="status">Chưa có lô audio.</p>
+                <div class="voice-handoff-actions"><button class="secondary-button compact" id="voiceBatchPause014" type="button" disabled>Tạm dừng</button><button class="secondary-button compact" id="voiceBatchResume014" type="button" disabled>Tiếp tục</button><button class="ghost-button compact danger" id="voiceBatchCancel014" type="button" disabled>Hủy</button></div>
+                <div id="voiceBatchRows014" style="max-height:280px;overflow:auto"></div>
+              </details>
+              <div class="voice-handoff-actions"><button class="secondary-button shine-control" id="voiceOpenOutputFolder" type="button">Mở thư mục audio</button><button class="secondary-button" id="voiceOpenAudioFile" type="button" disabled>Mở file audio</button></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="glass-card pro-project-audio" id="projectAudioPanel">
+          <div class="pro-section-head"><h2>Audio đã tạo</h2><div class="pro-audio-actions"><button class="secondary-button compact" id="projectAudioLegacy" type="button">Dữ liệu cũ</button><button class="secondary-button compact" id="projectAudioRefresh" type="button">Làm mới</button><button class="secondary-button compact" id="projectAudioFolder" type="button">Mở thư mục</button></div></div>
+          <p id="projectAudioStatus" role="status">Đang đọc danh sách audio.</p><div id="projectAudioRows"></div><div class="pro-audio-actions"><button class="secondary-button compact" id="projectAudioPrev" type="button" disabled>Trang trước</button><button class="secondary-button compact" id="projectAudioNext" type="button" disabled>Trang sau</button></div>
+          <audio id="projectAudioPlayer" controls preload="none" hidden></audio>
+        </section>
+      </section>
+    </main>
+
+    <footer class="statusbar glass-panel">
+      <div class="status-left"><span class="status-dot online"></span><strong>LUNA READY</strong><span class="separator"></span><span id="statusWorkspace">Workspace đang khởi tạo</span></div>
+      <div class="status-right"><span id="coreVersion">Core --</span><span class="separator"></span><span>LUNA Desktop · Native Runtime</span><span class="separator"></span><span id="clock">--:--</span></div>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="queueDrawer" data-drawer-panel="queue">
+    <div class="drawer-header"><div><span class="eyebrow">PERSISTENT JOB ENGINE</span><h2>Queue Center</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content"><div id="queueList" class="queue-list"></div></div>
+  </aside>
+
+  <aside class="drawer workspace-drawer" id="workspaceDrawer" data-drawer-panel="workspace">
+    <div class="drawer-header"><div><span class="eyebrow">WORKSPACE CENTER</span><h2>Không gian làm việc</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content workspace-drawer-content">
+      <section class="workspace-current-card glass-card">
+        <div class="workspace-current-top"><div><span class="eyebrow">ĐANG SỬ DỤNG</span><h3 id="workspaceCurrentName">Chưa có Workspace</h3></div><span class="metric-badge neutral" id="workspaceCurrentStatus">NONE</span></div>
+        <p id="workspaceCurrentPath">Tạo Workspace để lưu audio của bạn.</p>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-heading"><div><strong>Workspace của bạn</strong></div><button class="secondary-button compact shine-control" id="newWorkspaceButton" type="button">+ Tạo mới</button></div>
+        <div class="workspace-list" id="workspaceList"></div>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-heading"><div><strong>Dự án gần đây</strong></div></div>
+        <div class="recent-projects" id="recentProjects"><div class="workspace-empty">Chưa có dự án gần đây.</div></div>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-heading"><div><strong>Dung lượng</strong></div><button class="ghost-button compact" id="refreshStorageButton" type="button">Làm mới</button></div>
+        <div class="storage-grid" id="storageGrid">
+          <div class="storage-tile"><span>References</span><strong id="storageReferences">—</strong></div>
+          <div class="storage-tile"><span>Projects</span><strong id="storageProjects">—</strong></div>
+          <div class="storage-tile"><span>Voice</span><strong id="storageVoice">—</strong></div>
+          <div class="storage-tile"><span>Assets</span><strong id="storageAssets">—</strong></div>
+          <div class="storage-tile"><span>Exports</span><strong id="storageExports">—</strong></div>
+          <div class="storage-tile cleanable"><span>Cache + Temp + Logs</span><strong id="storageCleanable">—</strong></div>
+        </div>
+        <div class="safe-cleanup-row"><div><strong>Safe Cleanup</strong></div><button class="secondary-button shine-control" id="safeCleanupButton" type="button">Dọn an toàn</button></div>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="drawer settings-drawer" id="settingsDrawer" data-drawer-panel="settings">
+    <div class="drawer-header"><div><span class="eyebrow">GIAO DIỆN</span><h2>Cài đặt giao diện</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content lm-settings">
+      <section class="settings-section lm-set">
+        <strong class="lm-set-title">Hiệu ứng</strong>
+        <div class="lm-seg" id="lmFxSeg" role="radiogroup" aria-label="Mức hiệu ứng"><button type="button" data-fx="auto" role="radio">⚡ Tự động</button><button type="button" data-fx="premium" role="radio">✦ Cao cấp</button><button type="button" data-fx="balanced" role="radio">◐ Cân bằng</button><button type="button" data-fx="off" role="radio">○ Tắt</button></div>
+      </section>
+      <section class="settings-section lm-set">
+        <strong class="lm-set-title">Phong cách giao diện</strong>
+        <div class="lm-style-cards" id="lmStyleSeg" role="radiogroup" aria-label="Phong cách giao diện"><button type="button" data-style="galaxy" role="radio"><span class="lm-style-prev galaxy" aria-hidden="true"><i></i><i></i></span><b>Galaxy</b></button><button type="button" data-style="liquid" role="radio"><span class="lm-style-prev liquid" aria-hidden="true"><i></i><i></i></span><b>Liquid Glass</b></button></div>
+        <strong class="lm-set-title">Kiểu nút</strong>
+        <div class="lm-btn-styles" id="lmButtonSeg" role="radiogroup" aria-label="Kiểu nút"><button type="button" data-btn="standard" role="radio"><span class="lm-btn-prev standard" aria-hidden="true">Tạo audio</span><small>Chuẩn</small></button><button type="button" data-btn="liquid" role="radio"><span class="lm-btn-prev liquid" aria-hidden="true">Tạo audio</span><small>Liquid Glass</small></button><button type="button" data-btn="minimal" role="radio"><span class="lm-btn-prev minimal" aria-hidden="true">Tạo audio</span><small>Tối giản</small></button></div>
+      </section>
+      <section class="settings-section lm-set">
+        <strong class="lm-set-title">Hình nền</strong>
+        <div class="lm-seg" id="lmBgSourceSeg" role="radiogroup" aria-label="Nguồn hình nền"><button type="button" data-src="gallery" role="radio">Ảnh của tôi</button><button type="button" data-src="online" role="radio">Trực tuyến</button><button type="button" data-src="default" role="radio">Mặc định</button></div>
+        <div class="lm-gallery" id="lmGallery"></div>
+        <div class="lm-row"><span>Đổi nền</span><div class="lm-seg lm-seg-sm" id="lmIntervalSeg" role="radiogroup" aria-label="Thời gian đổi nền"><button type="button" data-s="10" role="radio">10 giây</button><button type="button" data-s="30" role="radio">30 giây</button><button type="button" data-s="60" role="radio">1 phút</button><button type="button" data-s="0" role="radio">Giữ nguyên</button></div></div>
+        <label class="toggle-row"><div><strong>Dùng ảnh của tôi trong giao diện</strong></div><span class="switch"><input type="checkbox" id="lmGalleryInUi"><span></span></span></label>
+      </section>
+      <section class="settings-section sliders lm-set">
+        <label><span><strong>Độ tối nền</strong><output id="darknessValue">68%</output></span><input id="darknessRange" type="range" min="20" max="94" value="68"></label>
+        <label><span><strong>Làm mờ nền</strong><output id="blurValue">8px</output></span><input id="blurRange" type="range" min="0" max="30" value="8"></label>
+        <label><span><strong>Độ đậm khung</strong><output id="transparencyValue">82%</output></span><input id="transparencyRange" type="range" min="40" max="98" value="82"></label>
+      </section>
+      <div id="lmOnlineAnchor"></div>
+      <section id="welcomeSettings" class="settings-section" hidden><label class="toggle-row"><div><strong>Màn hình chào</strong></div><span class="switch"><input type="checkbox" id="welcomeEnabled" checked><span></span></span></label></section>
+      <div class="lm-legacy" hidden>
+        <button id="chooseBackground" type="button"></button><button id="clearBackground" type="button"></button><div id="backgroundFile"></div>
+        <div class="galaxy-fx-settings"><select id="galaxyEffects"><option value="auto">auto</option><option value="premium">premium</option><option value="light">light</option></select><small id="galaxyEffectsStatus"></small></div>
+        <output id="glowValue"></output><input id="glowRange" type="range" min="0" max="100" value="72">
+        <output id="motionValue"></output><input id="motionRange" type="range" min="0" max="100" value="70">
+        <input type="checkbox" id="reducedEffects">
+      </div>
+      <div class="settings-footer"><span class="save-state" id="appearanceSaveState">Đã lưu tự động</span></div>
+    </div>
+  </aside>
+
+
+
+  <aside class="drawer community-drawer" id="communityDrawer" data-drawer-panel="community">
+    <div class="drawer-header"><div><span class="eyebrow">LUNA COMMUNITY</span><h2>Cộng đồng & Giới thiệu</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content community-content">
+      <section class="community-hero glass-card">
+        <div class="luna-community-mark">L</div>
+        <div><span class="eyebrow">LUNA STORY STUDIO</span><h3>Phần mềm được phát triển bởi NQP – FPT Student</h3><p>LUNA giúp biến văn bản thành giọng nói tự nhiên, nhanh và dễ dùng.</p></div>
+      </section>
+      <section class="community-section">
+        <div class="section-heading"><div><strong>Tham gia cộng đồng LUNA</strong><small>Nhận thông tin cập nhật, hướng dẫn sử dụng, chia sẻ kinh nghiệm và khám phá thêm các phần mềm miễn phí từ LUNA.</small></div></div>
+        <div class="community-links">
+          <button class="community-link-card facebook shine-control" data-community-link="facebook" type="button"><span class="community-link-icon">f</span><span><strong>Facebook</strong><small>Tham gia cộng đồng LUNA</small></span><b>↗</b></button>
+          <button class="community-link-card zalo shine-control" data-community-link="zalo" type="button"><span class="community-link-icon">Z</span><span><strong>Zalo</strong><small>Tham gia cộng đồng LUNA</small></span><b>↗</b></button>
+        </div>
+      </section>
+      <section class="community-section bread-card">
+        <div class="bread-copy"><span class="bread-icon">🥖</span><div><strong>Mời LUNA một ổ bánh mì</strong><p>Nếu LUNA giúp bạn tiết kiệm thời gian hoặc làm việc hiệu quả hơn, một ổ bánh mì sẽ tiếp thêm động lực để phát triển tính năng mới và nhiều phần mềm miễn phí hơn. Hoàn toàn tự nguyện ❤️</p></div></div>
+        <button class="qr-thumb-button" id="communityQrOpen" type="button" title="Bấm để phóng to QR"><img src="community/luna_banh_mi_qr.jpeg" alt="QR mời LUNA một ổ bánh mì"><span>Bấm QR để phóng to</span></button>
+      </section>
+      <section class="community-section community-preferences">
+        <label class="toggle-row"><div><strong>Nhắc nhẹ sau khi hoàn thành tác vụ lớn</strong><small>Thỉnh thoảng nhắc sau khi tạo audio xong.</small></div><span class="switch"><input type="checkbox" id="communitySupportReminder" checked><span></span></span></label>
+      </section>
+      <section class="community-meta">
+        <div><small>PRODUCT</small><strong>LUNA Voice Studio</strong></div><div><small>DEVELOPER</small><strong>NQP – FPT Student</strong></div><div><small>CLONE VOICE</small><strong>BETA · Có thể sử dụng</strong></div>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="diagnosticsDrawer" data-drawer-panel="diagnostics">
+    <div class="drawer-header"><div><span class="eyebrow">SYSTEM HEALTH</span><h2>Diagnostics</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content">
+      <div class="diagnostic-grid"><div class="diagnostic-item"><span>Application</span><strong id="diagApp">LUNA Voice Studio</strong></div><div class="diagnostic-item"><span>Core state</span><strong id="diagState">READY</strong></div><div class="diagnostic-item"><span>Desktop renderer</span><strong>READY</strong></div><div class="diagnostic-item"><span>Previous shutdown</span><strong id="diagRecovery">CLEAN</strong></div></div>
+      <div class="info-callout"><span class="status-dot online"></span><div><strong>LUNA Desktop Runtime đang hoạt động bình thường.</strong></div></div>
+      <section class="safety-panel">
+        <div class="section-heading"><div><span class="eyebrow">DATA SAFETY + RECOVERY</span><strong>Dữ liệu người dùng được bảo vệ</strong></div><button class="secondary-button compact shine-control" id="safetyScanButton" type="button">Quét dữ liệu</button></div>
+        <div class="safety-metrics"><div><small>DATABASE</small><strong id="safetyDbState">—</strong></div><div><small>FILES</small><strong id="safetyFileState">Chưa quét</strong></div><div><small>RECOVERY</small><strong id="safetyRecoveryState">—</strong></div></div>
+        <div class="safety-issue-list" id="safetyIssueList"><div class="safety-empty">Nhấn “Quét dữ liệu” để kiểm tra transcript, Voice và Production Assets bị Missing/Changed.</div></div>
+      </section>
+      <section class="safety-panel">
+        <div class="section-heading"><div><strong>Activity History</strong></div><button class="ghost-button compact" id="safetyRefreshHistory" type="button">Làm mới</button></div>
+        <div class="safety-history" id="safetyHistoryList"><div class="safety-empty">Chưa có hoạt động.</div></div>
+      </section>
+      <section class="safety-panel">
+        <div class="section-heading"><div><strong>Recovery / Undo</strong><small>Những thao tác xóa có hỗ trợ Undo sẽ xuất hiện tại đây.</small></div></div>
+        <div class="safety-history" id="safetyActionList"><div class="safety-empty">Chưa có destructive action.</div></div>
+      </section>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="notificationDrawer" data-drawer-panel="notifications">
+    <div class="drawer-header"><div><span class="eyebrow">LUNA CENTER</span><h2>Thông báo</h2></div><button class="icon-button drawer-close" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="drawer-content"><div class="notification-card"><span class="notification-icon success">✓</span><div><strong>Desktop Experience đã sẵn sàng</strong><p>Mọi thứ đã sẵn sàng.</p><small>Phiên hiện tại</small></div></div></div>
+  </aside>
+
+  <div class="luna-support-overlay" id="lunaSupportOverlay" aria-hidden="true">
+    <div class="luna-support-card glass-panel" role="dialog" aria-modal="true" aria-labelledby="lunaSupportTitle">
+      <button class="luna-support-close" id="lunaSupportClose" type="button" aria-label="Đóng">×</button>
+      <span class="support-bread">🥖</span>
+      <span class="eyebrow">LUNA VỪA HOÀN THÀNH CÔNG VIỆC</span>
+      <h2 id="lunaSupportTitle">Mời LUNA một ổ bánh mì?</h2>
+      <p>Nếu LUNA vừa giúp bạn tiết kiệm được thời gian, bạn có thể mời LUNA một ổ bánh mì để tiếp thêm động lực phát triển thêm tính năng và nhiều phần mềm miễn phí hơn ❤️</p>
+      <button class="support-qr-preview" id="lunaSupportQrOpen" type="button"><img src="community/luna_banh_mi_qr.jpeg" alt="QR ủng hộ LUNA"><span>Bấm để phóng to QR</span></button>
+      <div class="support-actions"><button class="primary-button shine-control" id="lunaSupportZoom" type="button">🥖 Phóng to QR</button><button class="ghost-button" id="lunaSupportLater" type="button">Để lần sau</button></div>
+      <small class="support-voluntary">Hoàn toàn tự nguyện · Bạn luôn có thể đóng lời nhắc này.</small>
+    </div>
+  </div>
+  <div class="luna-qr-overlay" id="lunaQrOverlay" aria-hidden="true">
+    <button class="luna-qr-close" id="lunaQrClose" type="button" aria-label="Đóng QR">×</button>
+    <div class="luna-qr-stage"><img src="community/luna_banh_mi_qr.jpeg" alt="QR mời LUNA một ổ bánh mì"><strong>🥖 Mời LUNA một ổ bánh mì</strong><small>Cảm ơn bạn đã tiếp thêm động lực để LUNA tiếp tục phát triển ❤️</small></div>
+  </div>
+
+  <div class="first-run-overlay" id="firstRunOverlay" aria-hidden="true">
+    <div class="first-run-card glass-panel">
+      <div class="first-run-brand"><div class="luna-mark large" aria-hidden="true"><span></span><span></span></div><div><span class="eyebrow">WELCOME TO LUNA</span><h2 id="firstRunTitle">Tạo Workspace đầu tiên</h2></div></div>
+      <p class="first-run-lead">Workspace là thư mục LUNA lưu toàn bộ audio và dự án giọng đọc của bạn.</p>
+      <div class="first-run-flow" aria-label="Quy trình LUNA">
+        <span>Dán văn bản</span><i>→</i><span>Chọn giọng</span><i>→</i><span>Tạo audio</span>
+      </div>
+      <div class="first-run-form">
+        <label><span>Tên Workspace</span><input id="firstRunName" type="text" maxlength="80" value="LUNA Voice Workspace" autocomplete="off"></label>
+        <label><span>Vị trí lưu dữ liệu</span><div class="path-picker"><input id="firstRunPath" type="text" placeholder="Mặc định: thư mục Documents" readonly><button class="secondary-button shine-control" id="firstRunChooseFolder" type="button">Chọn thư mục</button></div></label>
+      </div>
+      <div class="first-run-safety"><span class="status-dot online"></span><div><strong>Dữ liệu người dùng tách khỏi chương trình.</strong></div></div>
+      <div class="first-run-actions"><span id="firstRunState">Bạn có thể dùng vị trí mặc định hoặc chọn thư mục riêng.</span><div class="first-run-action-buttons"><button class="ghost-button" id="firstRunCancel" type="button">Hủy</button><button class="primary-button shine-control" id="firstRunCreate" type="button"><span>Tạo Workspace & bắt đầu</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div></div>
+    </div>
+  </div>
+
+  <div class="library-confirm-overlay" id="libraryConfirmOverlay" aria-hidden="true">
+    <div class="library-confirm-card glass-panel">
+      <span class="eyebrow">SAFE DELETE</span><h2>Xóa Reference?</h2>
+      <div class="library-confirm-actions"><button class="ghost-button" id="libraryConfirmCancel" type="button">Hủy</button><button class="secondary-button" id="libraryDeleteMetadataOnly" type="button">Chỉ xóa khỏi Library</button><button class="ghost-button danger" id="libraryDeleteWithFiles" type="button">Xóa cả file nguồn</button></div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="js/components.js"></script>
+  <script src="js/bridge.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/community-about.js"></script>
+  <script src="js/voice-search-core.js"></script>
+  <script src="js/voice-studio.js"></script>
+    <script src="js/clone-max.js"></script>
+  <script src="js/voice-multimode-v24.js"></script>
+  <script src="js/data-safety.js"></script>
+  <script src="js/product-polish.js"></script>
+  <script src="js/luna-i18n.js"></script>
+    <script src="js/v25-5-simple-data.js"></script>
+  <script src="js/v27-commercial.js"></script>
+
+  <script src="js/translation-focus.js"></script>
+  <script src="js/project-audio.js"></script>
+  <script src="js/professional-ui.js"></script>
+  <script src="js/galaxy-v3.js"></script>
+  <script src="js/luna-media.js"></script>
+  <script src="js/voice-showcase.js"></script>
+  <script src="js/luna-motion.js"></script>
+  <script src="js/voice-market-live.js"></script>
+  <script src="js/luna-scenes.js"></script>
+  <script src="js/luna-coverflow.js"></script>
+  <script src="js/luna-studio.js"></script>
+</body>
+</html>

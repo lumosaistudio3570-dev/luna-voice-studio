@@ -1,0 +1,129 @@
+/* LUNA Motion — lớp giao diện chuyển động cho bản LUNA Voice.
+   Nguyên tắc: chuyển động ngắn, một lần, theo sự kiện; không có vòng lặp nhấp nháy.
+   html.lm-motion chỉ được bật bởi luna-motion.js khi người dùng cho phép hiệu ứng. */
+body.luna-focused{--lm-accent:var(--pro-accent,#a6a1f5);--lm-ink:#0b0d16;--lm-ease:cubic-bezier(.2,.8,.2,1);--lm-ease-io:cubic-bezier(.7,0,.2,1);--lm-radius:18px}
+
+/* ---------- Thanh điều hướng: pill trượt theo mục đang chọn ---------- */
+body.luna-focused .main-nav{position:relative}
+.lm-nav-pill{position:absolute;left:0;right:0;top:0;height:44px;border-radius:8px;background:#34334f;pointer-events:none;z-index:0;opacity:0;transform:translateY(var(--lm-pill-y,0));transition:transform .45s var(--lm-ease),height .45s var(--lm-ease),opacity .2s}
+.lm-nav-pill::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--lm-accent)}
+body.luna-focused .main-nav.lm-has-pill .nav-item{position:relative;z-index:1}
+body.luna-focused .main-nav.lm-has-pill .nav-item.active{background:transparent!important}
+body.luna-focused .main-nav.lm-has-pill .lm-nav-pill{opacity:1}
+body.luna-focused .nav-item:not(.active):hover{background:rgba(255,255,255,.04)!important}
+
+/* ---------- Chuyển trang + hiện dần khi cuộn ---------- */
+html.lm-motion [data-view-panel].lm-enter{animation:lm-view-in .42s var(--lm-ease) both}
+@keyframes lm-view-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.lm-motion [data-lm-reveal]:not(.lm-in){opacity:0;transform:translateY(16px)}
+html.lm-motion [data-lm-reveal]{transition:opacity .6s var(--lm-ease),transform .6s var(--lm-ease);transition-delay:var(--lm-delay,0ms)}
+
+/* ---------- Trang chủ: banner điện ảnh ---------- */
+.lm-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(300px,40vh,400px);border-radius:var(--lm-radius);margin:0 0 18px;background:radial-gradient(120% 90% at 85% 10%,rgba(var(--galaxy-rgb,131,156,255),.35),transparent 60%),radial-gradient(90% 80% at 0% 100%,rgba(var(--galaxy-secondary,177,140,247),.28),transparent 65%),linear-gradient(135deg,#1b1e33,#0c0e19);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);color:#fff}
+.lm-hero-media{position:absolute;inset:0;z-index:0}
+.lm-hero-slide{position:absolute;inset:-2%;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
+.lm-hero-slide.is-on{opacity:1}
+html.lm-motion .lm-hero-slide.is-on{animation:lm-kenburns 14s ease-out both}
+@keyframes lm-kenburns{from{transform:scale(1.07) translate3d(1%,0,0)}to{transform:scale(1) translate3d(0,0,0)}}
+.lm-hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(6,8,16,.92) 0%,rgba(6,8,16,.7) 36%,rgba(6,8,16,.2) 72%,rgba(6,8,16,.08)),linear-gradient(0deg,rgba(6,8,16,.75),transparent 45%)}
+.lm-hero-copy{position:relative;z-index:2;max-width:min(560px,62%);padding:clamp(26px,4vw,46px)}
+.lm-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.16em;color:rgba(255,255,255,.82)}
+.lm-kicker i{width:26px;height:2px;border-radius:2px;background:var(--lm-accent)}
+.lm-hero-title{margin:14px 0 0;font-family:"Bahnschrift","Segoe UI",sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,50px);line-height:1.04;letter-spacing:-.01em}
+.lm-hero-title em{font-style:normal;color:var(--lm-accent)}
+.lm-line{display:block;overflow:hidden;padding-bottom:.06em}
+.lm-line>span{display:block}
+html.lm-motion .lm-hero.lm-in .lm-line>span{animation:lm-line-up .9s var(--lm-ease) both}
+html.lm-motion .lm-hero.lm-in .lm-line:nth-child(2)>span{animation-delay:.09s}
+@keyframes lm-line-up{from{transform:translateY(105%)}to{transform:none}}
+.lm-hero-sub{margin:14px 0 0;max-width:440px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8)}
+html.lm-motion .lm-hero.lm-in :is(.lm-hero-sub,.lm-hero-cta,.lm-kicker){animation:lm-fade-up .8s var(--lm-ease) both}
+html.lm-motion .lm-hero.lm-in .lm-hero-sub{animation-delay:.18s}html.lm-motion .lm-hero.lm-in .lm-hero-cta{animation-delay:.26s}
+@keyframes lm-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lm-hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.lm-btn{min-height:40px;padding:0 20px;border-radius:999px;font-size:12.5px;font-weight:650;letter-spacing:.02em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .25s var(--lm-ease),background .2s,border-color .2s,box-shadow .25s}
+.lm-btn.primary{border:0;background:var(--lm-accent);color:var(--lm-ink);box-shadow:0 10px 28px rgba(var(--galaxy-rgb,131,156,255),.32)}
+.lm-btn.primary span{transition:transform .25s var(--lm-ease)}
+.lm-btn.primary:hover span{transform:translateX(4px)}
+.lm-btn.ghost{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.04);color:#fff}
+.lm-btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.lm-btn:hover{transform:translateY(-1px)}
+.lm-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lm-hero-eq{position:absolute;z-index:2;right:clamp(20px,3vw,40px);bottom:54px;display:flex;align-items:flex-end;gap:4px;height:64px;opacity:.85}
+.lm-hero-eq span{width:4px;border-radius:3px;background:linear-gradient(180deg,#fff,var(--lm-accent));height:var(--h,20%);transform-origin:bottom}
+html.lm-motion .lm-hero.lm-in .lm-hero-eq span{animation:lm-eq-in .9s var(--lm-ease) both;animation-delay:calc(var(--i)*18ms + .2s)}
+@keyframes lm-eq-in{from{transform:scaleY(.08)}to{transform:none}}
+.lm-hero-foot{position:absolute;z-index:2;left:clamp(26px,4vw,46px);right:clamp(20px,3vw,40px);bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.lm-hero-dots{display:flex;gap:6px}
+.lm-hero-dots button{width:22px;height:3px;border:0;padding:0;border-radius:3px;background:rgba(255,255,255,.28);cursor:pointer;overflow:hidden;position:relative}
+.lm-hero-dots button.on{width:40px;background:rgba(255,255,255,.28)}
+.lm-hero-dots button.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:lm-dot var(--lm-slide-ms,9000ms) linear both}
+html:not(.lm-motion) .lm-hero-dots button.on::after{animation:none}
+@keyframes lm-dot{from{transform:scaleX(0)}to{transform:none}}
+.lm-hero-dots button{transition:width .4s var(--lm-ease)}
+.lm-credit{max-width:55%;font-size:10px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.lm-credit:empty{display:none}
+
+/* ---------- Chỉ số ---------- */
+.lm-metrics article{position:relative;overflow:hidden;transition:border-color .25s,transform .3s var(--lm-ease)}
+.lm-metrics article::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,var(--lm-accent),transparent);opacity:0;transition:opacity .3s}
+.lm-metrics article:hover{border-color:rgba(255,255,255,.08)!important}
+.lm-metrics article:hover::after{opacity:.8}
+.lm-metric-icon{position:absolute;right:16px;top:14px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;color:var(--lm-accent);background:rgba(var(--galaxy-rgb,131,156,255),.12)}
+.lm-metrics strong{font-variant-numeric:tabular-nums}
+
+/* ---------- Thẻ thao tác nhanh có ảnh ---------- */
+.lm-quick .lm-tile{position:relative;overflow:hidden;isolation:isolate;min-height:150px!important;justify-content:flex-end;padding:20px!important;border:1px solid rgba(255,255,255,.06)!important;background:linear-gradient(135deg,#262a45,#141728)!important}
+.lm-tile-media{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;opacity:0;transform:scale(1.02);transition:opacity .8s ease,transform .8s var(--lm-ease)}
+.lm-tile-media.has-photo{opacity:1}
+.lm-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(6,8,16,.9) 0%,rgba(6,8,16,.45) 55%,rgba(6,8,16,.15))}
+.lm-tile:hover .lm-tile-media{transform:scale(1.07)}
+.lm-tile-copy{display:flex;flex-direction:column;gap:4px}
+.lm-tile-copy small{font-size:10px!important;letter-spacing:.14em;color:var(--lm-accent)!important;font-weight:700}
+.lm-tile-copy strong{font-size:18px!important;color:#fff}
+.lm-tile-copy span{font-size:12.5px;color:rgba(255,255,255,.75)}
+.lm-tile-arrow{position:absolute;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);color:#fff;transition:transform .3s var(--lm-ease),background .2s,border-color .2s}
+.lm-tile:hover .lm-tile-arrow{transform:translateX(4px);background:var(--lm-accent);border-color:var(--lm-accent);color:var(--lm-ink)}
+.lm-tile:hover{border-color:rgba(255,255,255,.14)!important}
+
+/* ---------- Trang Tạo audio: tiêu đề có ảnh ---------- */
+.lm-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--lm-radius);padding:26px 28px!important;margin-bottom:16px!important;background:linear-gradient(135deg,#232744,#10121f)}
+.lm-banner-media{position:absolute;inset:0;z-index:-2;background:center 40%/cover no-repeat;opacity:0;transition:opacity .9s ease}
+.lm-banner-media.has-photo{opacity:1}
+.lm-banner::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,16,.92),rgba(6,8,16,.65) 50%,rgba(6,8,16,.3))}
+.lm-banner .lm-credit{position:absolute;right:16px;bottom:10px;max-width:50%}
+
+/* ---------- Ảnh tắt hoặc chưa có: giữ nền tự vẽ ---------- */
+body.lm-no-photos :is(.lm-hero-slide,.lm-tile-media,.lm-banner-media){display:none}
+body.lm-no-photos .lm-credit{display:none}
+
+/* ---------- Cài đặt: ảnh trực tuyến + nguồn ảnh ---------- */
+.lm-credits{margin-top:10px;max-height:190px;overflow:auto;display:grid;gap:6px}
+.lm-credits a,.lm-credits div{display:block;font-size:11px;line-height:1.45;color:var(--pro-muted,#b8bac6);overflow-wrap:anywhere}
+.lm-credits-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px}
+
+@media(max-width:900px){.lm-hero-copy{max-width:100%}.lm-hero-eq{display:none}.lm-credit{max-width:70%}}
+@media(prefers-reduced-motion:reduce){.lm-hero-slide,.lm-tile-media,.lm-nav-pill,.lm-btn,.lm-tile-arrow{transition:none!important;animation:none!important}}
+
+/* ---------- Kho giọng Online: cập nhật thời gian thực ---------- */
+.vml-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);font-size:12.5px;color:var(--pro-muted,#b8bac6)}
+.vml-bar #vmlStatus{flex:1;min-width:200px}
+.vml-pulse{width:8px;height:8px;border-radius:50%;background:#5cd6a0;box-shadow:0 0 0 0 rgba(92,214,160,.5);flex:none}
+.vml-bar.busy .vml-pulse{background:var(--lm-accent,#a6a1f5)}
+html.lm-motion .vml-bar.busy .vml-pulse{animation:vml-ping 1.4s ease-out infinite}
+@keyframes vml-ping{0%{box-shadow:0 0 0 0 rgba(166,161,245,.55)}100%{box-shadow:0 0 0 9px rgba(166,161,245,0)}}
+.vml-section-head{display:flex;flex-direction:column;gap:3px;margin:6px 0 10px}
+.vml-section-head strong{font-size:14px;color:var(--pro-text,#ececf2)}
+.vml-section-head small{font-size:12px;color:var(--pro-muted,#b8bac6)}
+.vml-updates{margin-bottom:14px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(var(--galaxy-rgb,131,156,255),.12),rgba(255,255,255,.02));border:1px solid rgba(var(--galaxy-rgb,131,156,255),.3)}
+.vml-update{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.vml-update-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.vml-update-copy small{font-size:11.5px;color:var(--pro-muted,#b8bac6);overflow-wrap:anywhere}
+.vml-update .v289-progress{flex-basis:100%}
+.vml-update{flex-wrap:wrap}
+.vml-fresh{margin-bottom:16px}
+.vml-badge{font-weight:700}
+.vml-new{color:#1a1206!important;background:var(--lm-accent,#a6a1f5)!important;border-color:transparent!important}
+.vml-updated{color:#bff3da!important;background:rgba(92,214,160,.16)!important;border-color:rgba(92,214,160,.4)!important}
+.vml-tab-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:999px;font-size:10px;font-weight:700;background:var(--lm-accent,#a6a1f5);color:#14121f;vertical-align:middle}
+.vml-tab-count[hidden]{display:none}

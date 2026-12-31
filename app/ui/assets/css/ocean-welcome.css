@@ -1,0 +1,37 @@
+/* Ocean Blue, scoped to the welcome layer. No theme or voice engine overrides. */
+#lunaWelcome[hidden],#welcomeSettings[hidden]{display:none!important}
+html[data-ocean-welcome] #lunaWelcome{display:grid!important}
+#lunaWelcome{position:fixed;inset:0;z-index:2147483000;display:none;place-items:center;overflow:hidden;isolation:isolate;box-sizing:border-box;color:#eefaff;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 50% 36%,#124c78 0%,#082b49 29%,#04182b 58%,#020b18 100%);opacity:1;transition:opacity .28s ease;pointer-events:auto;text-align:center}
+#lunaWelcome *,#lunaWelcome *::before,#lunaWelcome *::after{box-sizing:border-box}
+html[data-ocean-welcome="leaving"] #lunaWelcome{opacity:0;pointer-events:none}
+#lunaWelcome .ow-grid{position:absolute;inset:0;z-index:-1;opacity:.17;background:linear-gradient(90deg,transparent 49.5%,#54b8e422 50%,transparent 50.5%) 0 0/72px 72px,linear-gradient(0deg,transparent 49.5%,#54b8e422 50%,transparent 50.5%) 0 0/72px 72px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+#lunaWelcome .ow-horizon{position:absolute;inset:48% -15% -40%;z-index:-1;border-radius:50%;border-top:1px solid #50caff55;background:radial-gradient(ellipse at 50% 0%,#0c6ca45c,transparent 57%);box-shadow:0 -20px 120px #168ce922;transform:rotate(-8deg)}
+#lunaWelcome .ow-stars{position:absolute;inset:0;z-index:-1;opacity:.64;background-image:radial-gradient(circle at 14% 19%,#c9f2ff 0 1px,transparent 2px),radial-gradient(circle at 75% 17%,#83ddff 0 1px,transparent 2px),radial-gradient(circle at 87% 41%,#a6e8ff 0 1px,transparent 2px),radial-gradient(circle at 24% 74%,#65beff 0 1px,transparent 2px),radial-gradient(circle at 64% 73%,#bcf2ff 0 1px,transparent 2px),radial-gradient(circle at 33% 9%,#c9f2ff 0 1px,transparent 2px),radial-gradient(circle at 6% 54%,#55bfff 0 1px,transparent 2px),radial-gradient(circle at 91% 80%,#65beff 0 1px,transparent 2px);animation:ow-stars 3.2s ease-in-out infinite alternate}
+#lunaWelcome .ow-frame{position:absolute;inset:26px;border:1px solid #7bc9f01c;border-radius:18px;pointer-events:none}
+#lunaWelcome .ow-content{width:min(92vw,700px);max-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:22px;animation:ow-enter .6s cubic-bezier(.2,.7,.2,1) both}
+#lunaWelcome .ow-emblem{width:174px;height:174px;display:grid;place-items:center;position:relative;margin-bottom:10px;flex:none}
+#lunaWelcome .ow-emblem img{width:116px;height:116px;object-fit:contain;filter:drop-shadow(0 0 19px #31b5fa65);animation:ow-logo .8s ease-out both}
+#lunaWelcome .ow-ring{position:absolute;inset:7px;border:1px solid #57bdfb55;border-radius:50%;pointer-events:none}
+#lunaWelcome .ow-ring-outer{inset:0;border-color:#53b8fb25;border-top-color:#a1e9ff9c;animation:ow-orbit 9s linear infinite}
+#lunaWelcome .ow-ring-inner{inset:15px;border-color:#36a7e94a;border-bottom-color:#b9edff95;animation:ow-orbit 6s linear infinite reverse}
+#lunaWelcome .ow-wordmark{width:210px;height:82px;object-fit:contain;display:block;margin-top:-9px;filter:drop-shadow(0 2px 12px #2b9de54d)}
+#lunaWelcome .ow-product{color:#d5efff;font-size:15px;font-weight:650;letter-spacing:.43em;padding-left:.43em;line-height:1.45}
+#lunaWelcome .ow-edition{margin-top:13px;display:flex;align-items:center;gap:12px;color:#7bcdf9;font-size:10px;font-weight:650;letter-spacing:.23em}
+#lunaWelcome .ow-edition span{width:22px;height:1px;background:#5cbae17a}
+#lunaWelcome h1{color:#f2fbff;font-size:clamp(21px,2.3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:30px 0 8px;padding:0;text-shadow:none}
+#lunaWelcome p{color:#b6d5e9;font-size:clamp(13px,1.15vw,16px);line-height:1.5;margin:0;padding:0;max-width:560px}
+#lunaWelcome .ow-progress{display:flex;gap:5px;width:min(290px,70vw);height:3px;margin:28px auto 11px}
+#lunaWelcome .ow-progress i{flex:1;border-radius:9px;background:#22455f;transition:background .18s ease,box-shadow .18s ease}
+html[data-ocean-stage] #lunaWelcome .ow-progress i:first-child,html[data-ocean-stage="2"] #lunaWelcome .ow-progress i:nth-child(2),html[data-ocean-stage="3"] #lunaWelcome .ow-progress i{background:#67d6ff;box-shadow:0 0 10px #28b5f18a}
+#lunaWelcome #welcomeStatus{color:#9dc5dc;font-size:12px;line-height:1.5;min-height:18px}
+#lunaWelcome .ow-footer{position:absolute;inset:auto 48px 44px;display:flex;justify-content:space-between;align-items:center;color:#a0c6dd;font-size:11px;letter-spacing:.12em}
+#lunaWelcome #welcomeSkip{color:#d8efff;background:#0c2941;border:1px solid #6ecaff55;border-radius:9px;padding:9px 13px;min-height:36px;cursor:pointer;font:inherit;letter-spacing:0;box-shadow:none}
+#lunaWelcome #welcomeSkip:hover,#lunaWelcome #welcomeSkip:focus-visible{border-color:#9deaff;background:#123a57;outline:2px solid #82d9ff;outline-offset:3px}
+@keyframes ow-enter{from{opacity:.65;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes ow-logo{from{transform:scale(.93);opacity:.5}to{transform:none;opacity:1}}
+@keyframes ow-orbit{to{transform:rotate(360deg)}}
+@keyframes ow-stars{from{opacity:.34}to{opacity:.7}}
+html[data-ocean-motion="reduced"] #lunaWelcome,html[data-ocean-motion="reduced"] #lunaWelcome *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#lunaWelcome,#lunaWelcome *{animation:none!important;transition:none!important}}
+@media(max-height:680px){#lunaWelcome .ow-emblem{width:135px;height:135px;margin-bottom:5px}#lunaWelcome .ow-emblem img{width:90px;height:90px}#lunaWelcome .ow-wordmark{width:175px;height:68px}#lunaWelcome h1{margin-top:20px}#lunaWelcome .ow-progress{margin-top:20px}#lunaWelcome .ow-footer{inset:auto 28px 22px}#lunaWelcome .ow-frame{inset:12px}}
+@media(max-height:480px){#lunaWelcome .ow-emblem{width:88px;height:88px}#lunaWelcome .ow-emblem img{width:65px;height:65px}#lunaWelcome .ow-wordmark{width:125px;height:49px}#lunaWelcome h1{margin-top:12px}#lunaWelcome .ow-progress{margin-top:12px}#lunaWelcome .ow-footer{inset:auto 18px 12px}}

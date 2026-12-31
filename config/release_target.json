@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "product": "LUNA Story Studio",
+  "target_os": "Windows 10/11 x64",
+  "client_runtime_policy": {
+    "bundle_runtime": true,
+    "require_python_installed": false,
+    "require_node_installed": false,
+    "require_ide": false,
+    "network_required_for_local_startup": false,
+    "packaging": "PyInstaller one-dir x64",
+    "bundle_fixed_webview2": true,
+    "run_package_install_on_startup": false,
+    "require_admin": false
+  },
+  "data_policy": {
+    "program_files_are_immutable": true,
+    "user_data_survives_app_updates": true,
+    "cache_and_logs_are_disposable": true,
+    "projects_references_voice_assets_exports_are_protected": true
+  },
+  "launcher_policy": {
+    "single_instance": true,
+    "unicode_paths": true,
+    "spaces_in_paths": true,
+    "stable_working_directory": true,
+    "sanitized_early_crash_logging": true,
+    "clean_shutdown": true
+  },
+  "provider_policy": {
+    "ai_credentials_optional": true,
+    "voice_provider_optional": true,
+    "local_collector_library_projects_start_without_ai": true
+  }
+}

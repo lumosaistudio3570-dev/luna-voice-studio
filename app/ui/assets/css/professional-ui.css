@@ -1,0 +1,66 @@
+/* LUNA minimal shell; existing voice controls and theme accent remain intact. */
+body.luna-focused{--pro-bg:#13131d;--pro-side:#181c25;--pro-card:#1d212d;--pro-text:#ececf2;--pro-muted:#b8bac6;--pro-line:#303440;--pro-accent:var(--luna-theme-accent-strong,#a6a1f5);font-family:'Segoe UI',Arial,sans-serif}
+body.luna-focused .app-shell{padding:0;gap:0;grid-template-columns:232px minmax(0,1fr);grid-template-rows:68px minmax(0,1fr) 34px;grid-template-areas:'title title' 'side main' 'status status';background:var(--pro-bg)}
+body.luna-focused .titlebar,body.luna-focused .sidebar,body.luna-focused .statusbar{background:var(--pro-side)!important;border-radius:0;box-shadow:none!important;border:0;color:var(--pro-muted)}
+body.luna-focused .titlebar{grid-template-columns:minmax(180px,1fr) minmax(120px,1fr) auto;border-bottom:1px solid var(--pro-line);padding:0 12px}
+body.luna-focused .brand-name{font-size:15px;letter-spacing:.04em;color:var(--pro-text)}body.luna-focused .brand-subtitle{font-size:12px;letter-spacing:0;color:var(--pro-muted)}
+body.luna-focused .sidebar{padding:16px 12px;overflow:auto;gap:6px;border-right:1px solid var(--pro-line)}
+.pro-nav-label{font-size:11px;letter-spacing:.06em;color:var(--pro-muted);padding:8px 9px 10px}
+body.luna-focused .nav-item{grid-template-columns:24px minmax(0,1fr);min-height:44px;padding:8px 10px;border-radius:8px;color:var(--pro-text);box-shadow:none!important;transform:none!important}
+body.luna-focused .nav-item.active{background:#34334f!important;color:var(--pro-accent)!important;border-color:transparent!important}
+body.luna-focused .nav-icon{width:22px;height:22px;background:none!important;border:0;box-shadow:none!important;color:inherit}body.luna-focused .nav-copy strong{font-size:13px;font-weight:600}body.luna-focused .nav-copy small,body.luna-focused .nav-index{display:none}
+body.luna-focused .tool-row{font-size:13px;min-height:39px;color:var(--pro-text);border-radius:8px;gap:10px}body.luna-focused .sidebar-tools [data-drawer="queue"]{display:none}body.luna-focused .sidebar-spacer{flex:0;min-height:10px}body.luna-focused .profile-card{margin-top:auto;box-shadow:none;background:none;border:0}body.luna-focused .sidebar-tools{border-color:var(--pro-line)}
+body.luna-focused .workspace{background:var(--pro-bg)!important;border:0;border-radius:0;padding:24px 28px;box-shadow:none}body.luna-focused .workspace-header h1{font-size:26px}body.luna-focused .workspace-header p{font-size:13px;color:var(--pro-muted)}
+body.luna-focused .statusbar{border-top:1px solid var(--pro-line);font-size:11px}body.luna-focused .status-left strong{font-size:10px}
+.pro-overview{color:var(--pro-text);max-width:1400px;margin:auto}.pro-head h1{font-size:26px;margin:0 0 8px}.pro-head p{font-size:14px;color:var(--pro-muted);margin:0 0 20px}.pro-overview h2{font-size:16px;margin:22px 0 12px}.pro-metrics,.pro-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pro-metrics article,.pro-quick button,.pro-job{background:var(--pro-card);border:1px solid transparent;border-radius:12px;padding:18px;text-align:left;color:var(--pro-text)}.pro-metrics article{display:flex;flex-direction:column;gap:9px;min-height:105px}.pro-metrics small,.pro-quick small{font-size:13px;color:var(--pro-muted)}.pro-metrics strong{font-size:30px;font-weight:650;color:var(--pro-accent)}.pro-quick button{display:flex;flex-direction:column;gap:8px;min-height:96px;cursor:pointer}.pro-quick button:first-child{background:#34334f}.pro-quick button:hover{border-color:var(--pro-accent)}.pro-quick strong{font-size:16px}.pro-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.pro-job{margin-bottom:9px;padding:13px}.pro-job div{display:flex;justify-content:space-between;gap:12px;font-size:13px}.pro-job strong{overflow-wrap:anywhere}.pro-job span{color:var(--pro-muted);flex-shrink:0}.pro-job progress{width:100%;height:7px;margin-top:12px;accent-color:var(--pro-accent)}#proStatus{color:var(--pro-muted);font-size:12px;margin-top:12px}.pro-overview button:focus-visible{outline:2px solid var(--pro-accent);outline-offset:2px}
+@media(max-width:900px){body.luna-focused .app-shell{grid-template-columns:190px minmax(0,1fr)}body.luna-focused .nav-item{grid-template-columns:29px 1fr;justify-items:start}body.luna-focused .nav-copy{display:flex}body.luna-focused .tool-row{justify-content:flex-start}body.luna-focused .tool-row>span:not(.tool-icon){display:inline}body.luna-focused .profile-card{grid-template-columns:32px 1fr 8px;justify-items:start}body.luna-focused .profile-copy{display:block}body.luna-focused .profile-card>.status-dot{display:block}body.luna-focused .workspace{padding:18px}body.luna-focused .titlebar-center{min-width:0}body.luna-focused .titlebar .system-chip:not(.ai-chip){display:none}}
+@media(max-width:650px){body.luna-focused .app-shell{grid-template-columns:155px minmax(0,1fr)}body.luna-focused .titlebar-center{display:none}body.luna-focused .titlebar{grid-template-columns:1fr auto}.pro-metrics,.pro-quick,.tr-grid{grid-template-columns:1fr}}
+
+/* Low-cost static UI. The selected theme remains in control of accent colors. */
+body.luna-focused .background-video,body.luna-focused .ambient-orb,body.luna-focused .background-noise{display:none!important}
+body.luna-focused .glass-card,body.luna-focused .glass-panel,body.luna-focused .drawer,body.luna-focused .voice-item{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.luna-focused .voice-item{content-visibility:auto;contain-intrinsic-size:auto 155px;transform:none!important}
+body.luna-focused .shine-control::before,body.luna-focused .shine-control::after{animation:none!important}
+body.luna-focused.ux-low-power *,body.luna-focused.reduced-effects *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+.pro-project-audio{padding:16px;margin:0 0 16px}.pro-project-audio h2{font-size:16px;margin:0}.pro-project-audio p{font-size:12px;color:var(--pro-muted);overflow-wrap:anywhere}.pro-audio-actions{display:flex;gap:8px;flex-wrap:wrap}.pro-audio-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--pro-line)}.pro-audio-row div{flex:1;min-width:0;overflow-wrap:anywhere}.pro-audio-row small{display:block;color:var(--pro-muted)}#projectAudioPlayer{width:100%;margin-top:12px}#voiceNewProject{margin-top:6px}
+
+/* Patch 004: one workflow, no project UI; keep the original theme. */
+.voice-view .voice-advanced,.voice-view #voiceToProduction{display:none!important}
+#voiceOutputSettings{margin-bottom:14px}#voiceOutputPath{overflow-wrap:anywhere;user-select:text}
+.pro-voice-provider{padding:10px 16px;margin:0 0 12px}.pro-voice-provider summary{cursor:pointer;color:var(--pro-muted)}.pro-voice-provider label{display:grid;gap:6px;margin-top:10px}
+#projectAudioPanel{margin-top:16px}.pro-audio-row>button{flex-shrink:0}#voiceQuickResult small{overflow-wrap:anywhere;user-select:text}
+
+/* PATCH 005: compact filters and bounded catalog. Existing theme tokens retained. */
+.luna-smart-library .voice-v2-filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+.luna-smart-library .voice-v2-filters>.search{grid-column:1/-1}
+.luna-smart-library .voice-v2-filters>.voice-control{display:block!important;min-width:0}
+.luna-smart-library .voice-library-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;flex-wrap:wrap}
+.luna-smart-library .voice-library-pager span{font-size:12px;opacity:.8}
+.luna-smart-library .voice-item{transform:none!important;animation:none!important;transition:border-color .12s,background-color .12s!important}
+.luna-smart-library .voice-item::before,.luna-smart-library .voice-item::after{animation:none!important}
+.luna-smart-library .v288-smart-panel{padding:10px 14px}
+.luna-smart-library #voiceCatalogStates{margin-top:5px}
+.luna-smart-library #voiceSuggestLanguage:not([hidden]){margin-top:8px}
+.luna-smart-library #voiceSuggestLanguage[hidden]{display:none!important}
+.luna-smart-library .voice-catalog-grid{align-items:stretch}
+@media(max-width:850px){.luna-smart-library .voice-v2-filters{grid-template-columns:1fr!important}}
+
+body.v27-commercial .luna-smart-library .v27-store-hero{display:none!important}
+body.v27-commercial .luna-smart-library .v27-store-tabs[hidden],.luna-smart-library .voice-featured-row.v288-native-quick-hidden{display:none!important}
+.luna-smart-library .voice-catalog-head{margin-bottom:10px}
+.luna-smart-library .voice-core-storage{display:none}
+body.advanced-mode .luna-smart-library .voice-core-storage{display:flex}
+.luna-smart-library .voice-v2-filters{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.luna-smart-library.v288-advanced-open .voice-v2-filters>.voice-control.search{grid-column:1/-1!important}
+.luna-smart-library .voice-v2-filters input,.luna-smart-library .voice-v2-filters select{font-size:13px;min-height:36px}
+.luna-smart-library .v288-main-tab{font-size:12px}
+.luna-smart-library .voice-library-pager{padding:8px 0}
+.luna-smart-library .v288-smart-panel[hidden],.luna-smart-library .v27-store-layout[hidden]{display:none!important}
+@media(max-width:1050px){.luna-smart-library .voice-v2-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:740px){.luna-smart-library .voice-v2-filters{grid-template-columns:1fr!important}}
+
+/* PATCH 011: compact customer-facing VieNeu controls. */
+#voiceCapabilityNote:empty,.v26-studio-note:empty,.voice-capability-note:empty,.voice-performance-simple small:empty,.v010-step > p:empty{display:none}
+#voiceVieNeuActions .v011-legacy{margin:8px 0}
+#voiceVieNeuActions details > summary{cursor:pointer;font-size:13px;color:var(--text-muted,inherit)}
+#voiceVieNeuActions .v010-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}

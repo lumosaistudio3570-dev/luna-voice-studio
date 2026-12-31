@@ -1,0 +1,135 @@
+/* LUNA Themes — Phong cách giao diện (Galaxy / Liquid Glass) và Kiểu nút (Chuẩn / Liquid Glass / Tối giản). */
+
+/* =================== Xem trước trong Cài đặt =================== */
+.lm-style-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lm-style-cards button,.lm-btn-styles button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--pro-text,#ececf2);cursor:pointer;transition:border-color .2s,background .2s}
+.lm-style-cards button:hover,.lm-btn-styles button:hover{border-color:rgba(255,255,255,.22)}
+.lm-style-cards button.on,.lm-btn-styles button.on{border-color:var(--lm-accent,#a6a1f5);background:rgba(var(--galaxy-rgb,131,156,255),.12)}
+.lm-style-cards b{font-size:12.5px}
+.lm-style-prev{position:relative;width:100%;height:64px;border-radius:10px;overflow:hidden}
+.lm-style-prev.galaxy{background:radial-gradient(80% 90% at 80% 10%,rgba(131,156,255,.5),transparent 60%),linear-gradient(135deg,#1b1e33,#0b0d18)}
+.lm-style-prev.liquid{background:linear-gradient(180deg,#5b86d6 0%,#2f5aa8 45%,#13284f 75%,#0a1430 100%)}
+.lm-style-prev i{position:absolute;border-radius:8px}
+.lm-style-prev.galaxy i:first-child{left:8px;top:10px;width:34%;height:44px;background:#1f2238;border:1px solid rgba(255,255,255,.08)}
+.lm-style-prev.galaxy i:last-child{right:8px;top:10px;width:46%;height:20px;background:#2a2c4a}
+.lm-style-prev.liquid i{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.lm-style-prev.liquid i:first-child{left:8px;top:10px;width:34%;height:44px;border-radius:10px}
+.lm-style-prev.liquid i:last-child{right:8px;bottom:10px;width:46%;height:20px;border-radius:999px}
+.lm-btn-styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lm-btn-styles small{font-size:11px;color:var(--pro-muted,#b8bac6)}
+.lm-btn-prev{display:inline-flex;align-items:center;justify-content:center;width:100%;height:34px;font-size:11.5px;font-weight:700;pointer-events:none}
+.lm-btn-prev.standard{border-radius:10px;background:var(--lm-accent,#a6a1f5);color:#14121f;box-shadow:0 6px 14px rgba(var(--galaxy-rgb,131,156,255),.35)}
+.lm-btn-prev.minimal{border-radius:8px;background:transparent;color:var(--pro-text,#ececf2);border:1px solid rgba(255,255,255,.35)}
+.lm-btn-prev.liquid{border-radius:999px;color:#fff;background:var(--lq-btn-bg);border:1px solid rgba(255,255,255,.55);box-shadow:var(--lq-btn-shadow);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+
+/* =================== Kiểu nút: Liquid Glass =================== */
+:root{
+  --lq-btn-bg:
+    linear-gradient(180deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.14) 40%,rgba(255,255,255,.02) 56%,rgba(255,255,255,0) 100%),
+    radial-gradient(34% 110% at 18% 108%,rgba(255,150,50,.95),transparent 70%),
+    radial-gradient(38% 110% at 48% 110%,rgba(255,55,165,.92),transparent 70%),
+    radial-gradient(36% 110% at 80% 108%,rgba(60,160,255,.95),transparent 70%),
+    linear-gradient(180deg,rgba(104,112,214,.62),rgba(66,72,170,.72));
+  --lq-btn-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 -12px 22px rgba(20,30,90,.22),0 10px 26px rgba(10,20,60,.32);
+}
+html body[data-lm-buttons="liquid"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary,.lm-cf-cta,.lm-seg button.on){
+  background:var(--lq-btn-bg)!important;background-size:100% 100%,170% 100%,170% 100%,170% 100%,100% 100%!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:999px!important;
+  box-shadow:var(--lq-btn-shadow)!important;text-shadow:0 1px 2px rgba(0,0,0,.35);
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,filter .25s,background-position .8s ease!important}
+html body[data-lm-buttons="liquid"][data-lm-fx="premium"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary){backdrop-filter:blur(10px) saturate(1.8);-webkit-backdrop-filter:blur(10px) saturate(1.8)}
+html body[data-lm-buttons="liquid"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary):hover{transform:translateY(-1px) scale(1.02)!important;filter:brightness(1.08) saturate(1.15);background-position:0 0,30% 0,60% 0,90% 0,0 0!important}
+html body[data-lm-buttons="liquid"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary):active{animation:lq-squish .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lq-squish{0%{transform:scale(1)}30%{transform:scale(1.07,.88)}60%{transform:scale(.97,1.05)}100%{transform:scale(1)}}
+html body[data-lm-buttons="liquid"] .lms-generate kbd{background:rgba(255,255,255,.2);color:#fff}
+html body[data-lm-buttons="liquid"] .lms-gen-fill{background:rgba(255,255,255,.22)!important}
+/* "Phát sáng theo giọng": vệt màu chuyển động khi đang tạo audio */
+html.lm-motion body[data-lm-buttons="liquid"] .lms-generate.busy{animation:lq-glow 2.2s ease-in-out infinite alternate}
+@keyframes lq-glow{0%{background-position:0 0,0% 0,50% 0,100% 0,0 0;filter:saturate(1.1)}50%{background-position:0 0,40% 0,90% 0,20% 0,0 0;filter:saturate(1.45) brightness(1.08)}100%{background-position:0 0,80% 0,10% 0,60% 0,0 0;filter:saturate(1.2)}}
+html body[data-lm-buttons="liquid"] :is(.secondary-button,.ghost-button,.lm-btn.ghost,.lms-tool,.lms-round,.lm-cf-arrow,.lm-cf-fav,.vsx-btn:not(.primary),.vsx-arrow){
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.35)!important;color:#fff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(20,30,90,.16),0 6px 16px rgba(10,20,60,.2)!important;border-radius:999px!important}
+html body[data-lm-buttons="liquid"] :is(.lms-tool,.secondary-button,.ghost-button):active{animation:lq-squish .45s cubic-bezier(.3,1.6,.5,1)}
+html body[data-lm-buttons="liquid"] .lms[data-theme="light"] :is(.lms-tool,.lms-round){color:#20243a!important;border-color:rgba(22,24,45,.18)!important;background:linear-gradient(180deg,#fff,#eef0f7)!important}
+
+/* =================== Kiểu nút: Tối giản =================== */
+html body[data-lm-buttons="minimal"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary,.lm-cf-cta){background:var(--lm-accent,#a6a1f5)!important;background-image:none!important;color:#14121f!important;border:0!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none;filter:none!important}
+html body[data-lm-buttons="minimal"] :is(.primary-button,.lm-btn.primary,.lms-generate,.vsx-btn.primary):hover{transform:none!important;filter:brightness(1.06)!important}
+html body[data-lm-buttons="minimal"] :is(.secondary-button,.ghost-button,.lm-btn.ghost,.lms-tool,.lms-round){background:transparent!important;box-shadow:none!important;border-radius:8px!important}
+html body[data-lm-buttons="minimal"] .shine-control::after{display:none!important}
+
+/* =================== Phong cách: Liquid Glass (kiểu màn hình khóa iPad) =================== */
+body[data-lm-style="liquid"]{--lq-glass:rgba(44,62,112,.34);--lq-glass-2:rgba(255,255,255,.08);--lq-rim:rgba(255,255,255,.26);--lq-text:#f5f8ff;--lq-muted:rgba(232,238,255,.74);
+  --pro-text:#f5f8ff;--pro-muted:rgba(232,238,255,.74);--text-primary:#f5f8ff;--text-muted:rgba(232,238,255,.74);--border-soft:rgba(255,255,255,.2);
+  font-family:"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+/* Nền mặc định khi chưa có Bộ nền: trời đêm xanh, núi, mặt hồ */
+body[data-lm-style="liquid"] .background-stack{background:
+  radial-gradient(60% 35% at 50% 58%,rgba(160,190,255,.35),transparent 70%),
+  linear-gradient(180deg,#4f78c8 0%,#2d4f99 30%,#1a2f63 52%,#24407e 54%,#13254f 70%,#081330 100%)!important}
+body[data-lm-style="liquid"] .background-stack::after{content:"";position:absolute;left:0;right:0;top:38%;height:22%;
+  background:linear-gradient(170deg,transparent 0 30%,#0f1c3d 30.5% 36%,transparent 36.5%),linear-gradient(195deg,transparent 0 42%,#13224a 42.5% 50%,transparent 50.5%),linear-gradient(160deg,transparent 0 55%,#0c1734 55.5% 70%,transparent 70.5%);opacity:.9}
+html body[data-lm-style="liquid"].luna-focused :is(.app-shell,.workspace){background:transparent!important}
+html body[data-lm-style="liquid"].luna-focused :is(.titlebar,.sidebar,.statusbar){background:rgba(30,44,86,.42)!important;border-color:rgba(255,255,255,.16)!important;color:var(--lq-text)}
+html body[data-lm-style="liquid"].luna-focused :is(.glass-card,.pro-metrics article,.pro-job,.voice-item,.v289-repo-card,.voice-side-card,.vml-updates,.vml-bar,.v288-smart-panel,.voice-catalog-card,.drawer,.lm-tile){
+  background:var(--lq-glass)!important;border:1px solid var(--lq-rim)!important;border-radius:22px!important;color:var(--lq-text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 0 0 1px rgba(255,255,255,.04),0 14px 36px rgba(0,10,40,.28)!important}
+html body[data-lm-style="liquid"][data-lm-fx="premium"].luna-focused :is(.titlebar,.sidebar,.statusbar,.glass-card,.pro-metrics article,.voice-catalog-card,.voice-side-card,.v289-repo-card,.drawer,.vml-bar,.lm-tile){backdrop-filter:blur(26px) saturate(1.7) brightness(1.04)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7) brightness(1.04)!important}
+html body[data-lm-style="liquid"][data-lm-fx="balanced"].luna-focused :is(.glass-card,.pro-metrics article,.voice-catalog-card,.voice-side-card,.drawer,.titlebar,.sidebar){background:rgba(46,70,130,.62)!important}
+html body[data-lm-style="liquid"] .lm-nav-pill{background:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+html body[data-lm-style="liquid"] .lm-nav-pill::before{background:#fff}
+html body[data-lm-style="liquid"].luna-focused .nav-item.active{color:#fff!important}
+html body[data-lm-style="liquid"] :is(h1,h2,h3,strong){color:var(--lq-text)}
+html body[data-lm-style="liquid"] :is(input,select,textarea):not(.lms *){background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.24)!important;color:#fff!important}
+html body[data-lm-style="liquid"] .lm-hero-title{font-weight:300;letter-spacing:-.02em}
+html body[data-lm-style="liquid"] .lm-hero-title em{color:#fff;font-weight:600}
+html body[data-lm-style="liquid"] .lm-metrics strong{font-weight:300!important;color:#fff!important}
+html body[data-lm-style="liquid"] .lm-scene-dim{background:linear-gradient(180deg,rgba(12,24,60,.45),rgba(6,12,34,.68))}
+/* Studio trong phong cách Liquid Glass (chế độ Tối của Studio) */
+html body[data-lm-style="liquid"] .lms[data-theme="dark"]{--s-card:rgba(44,62,112,.38);--s-card-2:rgba(255,255,255,.07);--s-line:rgba(255,255,255,.2);--s-line-2:rgba(255,255,255,.32);--s-text:#f5f8ff;--s-muted:rgba(232,238,255,.74);--s-dock:rgba(40,56,104,.5);--s-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 36px rgba(0,10,40,.3);--s-radius:24px}
+html body[data-lm-style="liquid"][data-lm-fx="premium"] .lms[data-theme="dark"] :is(#voiceSourceSection,.lms-side>section,.lms-main>section,.lms-dock,.lms-tabs,.lms-pop,.lms-picker){backdrop-filter:blur(26px) saturate(1.7)!important;-webkit-backdrop-filter:blur(26px) saturate(1.7)!important}
+html body[data-lm-style="liquid"] .lms[data-theme="dark"] .lms-tab.on{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+
+body[data-lm-style="liquid"] .background-stack>*{opacity:0!important}
+
+/* =================== Studio ở chế độ Sáng: nút và chữ luôn rõ (mọi kiểu nút) =================== */
+html body .lms[data-theme="light"] :is(.secondary-button,.ghost-button,.lm-btn.ghost,.lms-tool,.lms-round,.lms-link,.lms-chip,.lms-select,.vsx-btn:not(.primary)){
+  color:#1f2338!important;text-shadow:none!important}
+html body .lms[data-theme="light"] :is(.secondary-button,.ghost-button,.lms-tool,.lms-round){
+  background:linear-gradient(180deg,#ffffff,#eceef6)!important;border:1px solid rgba(22,24,45,.18)!important;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(30,34,70,.10)!important}
+html body .lms[data-theme="light"] :is(.secondary-button,.ghost-button,.lms-tool,.lms-round):hover:not(:disabled){background:#fff!important;border-color:rgba(91,84,224,.45)!important}
+html body .lms[data-theme="light"] :is(.secondary-button,.ghost-button):disabled{color:#666b82!important;background:#f3f4f9!important;border-color:rgba(22,24,45,.1)!important;opacity:1!important}
+html body .lms[data-theme="light"] .primary-button:not(.lms-generate){color:#fff!important}
+/* Nút chính Liquid Glass ở chế độ Sáng: nền tím đậm để chữ trắng đọc rõ, giữ vệt màu ở đáy */
+html body[data-lm-buttons="liquid"] .lms[data-theme="light"] :is(.lms-generate,.primary-button){
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.08) 42%,rgba(255,255,255,0) 58%),
+    radial-gradient(34% 110% at 18% 112%,rgba(255,150,50,.9),transparent 70%),
+    radial-gradient(38% 110% at 48% 114%,rgba(255,55,165,.85),transparent 70%),
+    radial-gradient(36% 110% at 80% 112%,rgba(60,160,255,.9),transparent 70%),
+    linear-gradient(180deg,#5d56e2,#3f37c4)!important;
+  color:#fff!important;border-color:rgba(255,255,255,.6)!important;text-shadow:0 1px 2px rgba(20,10,60,.45)!important}
+html body[data-lm-buttons="liquid"] .lms[data-theme="light"] .lms-generate kbd{background:rgba(255,255,255,.22);color:#fff}
+html body .lms[data-theme="light"] .lms-generate.not-ready{filter:none!important;opacity:.92}
+/* Kiểu Chuẩn / Tối giản ở chế độ Sáng */
+html body[data-lm-buttons="minimal"] .lms[data-theme="light"] .lms-generate,html body[data-lm-buttons="standard"] .lms[data-theme="light"] .lms-generate{color:#fff!important;background:#5b54e0!important}
+html body[data-lm-buttons="minimal"] .lms[data-theme="light"] :is(.secondary-button,.ghost-button,.lms-tool,.lms-round){background:#fff!important;box-shadow:none!important}
+/* Tab và tiêu đề lịch sử ở chế độ Sáng */
+html body .lms[data-theme="light"] .lms-tab{color:#5f6580}
+html body .lms[data-theme="light"] .lms-tab.on{color:#161a2c;background:#fff}
+html body .lms[data-theme="light"] .pro-audio-row :is(div,strong,span){color:#1f2338}
+html body .lms[data-theme="light"] .pro-audio-row small{color:#5f6580!important}
+
+html body .lms[data-theme="light"] :is(h1,h2,h3,h4,strong,b,label,legend,p,span,small,div,summary,output):not(.lms-generate *):not(.primary-button):not(.primary-button *){color:#161a2c}
+html body .lms[data-theme="light"] :is(small,.lms-counter,.lms-hint,#projectAudioStatus,.lms-chip-text small,.pro-audio-row small,.v24-key-help,.voice-empty p){color:#5a6079!important}
+html body .lms[data-theme="light"] .eyebrow{color:#5b54e0!important}
+
+/* Chữ cũ có !important riêng: ghi đè trong Studio Sáng */
+html body .lms[data-theme="light"] .voice-clone-consent span{color:#6a4a12!important}
+html body .lms[data-theme="light"] .voice-clone-consent{background:#fff7e8!important;border-color:rgba(160,110,20,.3)!important}
+html body .lms[data-theme="light"] :is(.voice-empty,.library-empty,.batch-empty){color:#5a6079!important;--ux-muted:#5a6079}
+/* Kính Liquid Glass của Studio ở chế độ Tối: đậm hơn để chữ trắng luôn rõ trên mọi ảnh nền */
+html body[data-lm-style="liquid"] .lms[data-theme="dark"]{--s-card:rgba(38,54,102,.56);--s-dock:rgba(34,50,96,.66)}
+
+/* Nút chính trong các bảng (Nhiều người / Đa ngôn ngữ / Clone) ở Studio Sáng: nền tím đậm, chữ trắng */
+html body .lms[data-theme="light"] .primary-button{background:#5b54e0!important;background-image:none!important;color:#fff!important;border-color:transparent!important;text-shadow:none!important}
+html body .lms[data-theme="light"] .primary-button:disabled{background:#dcdaf7!important;color:#3a3570!important}

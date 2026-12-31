@@ -1,0 +1,5 @@
+/* Voice-only shell: retain DOM contracts for legacy project and voice services. */
+body.luna-focused .main-nav > [data-view]:not([data-view="overview"]):not([data-view="voice"]):not([data-view="voice-store"]),
+body.luna-focused #productJourney,body.luna-focused #automationButton,
+body.luna-focused [data-view-panel]:not([data-view-panel="overview"]):not([data-view-panel="voice"]):not([data-view-panel="voice-store"]),
+body.luna-focused [data-route="collect"],body.luna-focused [data-route="library"],body.luna-focused [data-route="story"],body.luna-focused [data-route="factory"],body.luna-focused [data-route="production"],body.luna-focused [data-route="export"],body.luna-focused #voiceToProduction {display:none!important}

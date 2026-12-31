@@ -1,0 +1,13 @@
+LUNA VOICE STUDIO CHO MAC
+
+1. Kéo LUNA Voice Studio vào thư mục Applications.
+2. Mở lần đầu, macOS sẽ chặn, vì phần mềm chưa có chữ ký Apple Developer.
+   Vào System Settings > Privacy & Security, kéo xuống, bấm "Open Anyway",
+   rồi mở lại. Chỉ phải làm một lần.
+   Đừng tắt Gatekeeper của máy. Chỉ mở nếu mã SHA-256 của tệp khớp với trang tải.
+3. Lần tải giọng đầu tiên cần Internet và mất vài phút.
+
+Chưa có trên Mac: Clone HQ (nhân bản giọng). Kho giọng và mọi kiểu đọc khác vẫn dùng được.
+
+FIRST LAUNCH: macOS will block the app because it has no Apple Developer signature.
+Open System Settings > Privacy & Security and choose "Open Anyway". Clone HQ is Windows only.

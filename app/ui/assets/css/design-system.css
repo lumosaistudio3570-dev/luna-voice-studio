@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --bg-0:#040510;
+  --bg-1:#080b19;
+  --bg-2:#10162a;
+  --text-0:#f7f8ff;
+  --text-1:#c6cce2;
+  --text-2:#7f89aa;
+  --accent:#9a8cff;
+  --accent-strong:#b9adff;
+  --cyan:#68e8ff;
+  --mint:#79ffd7;
+  --danger:#ff6d94;
+  --warning:#ffc979;
+  --glass-opacity:.82;
+  --glass:rgba(9,13,29,var(--glass-opacity));
+  --glass-soft:rgba(14,19,39,.62);
+  --glass-line:rgba(211,218,255,.105);
+  --glass-line-bright:rgba(204,198,255,.24);
+  --shadow:0 24px 70px rgba(0,0,0,.34);
+  --shadow-soft:0 16px 38px rgba(0,0,0,.22);
+  --glow-strength:.72;
+  --motion-scale:.70;
+  --radius-xs:8px;
+  --radius-sm:12px;
+  --radius-md:17px;
+  --radius-lg:24px;
+  --radius-xl:32px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --fast:calc(140ms + 90ms * var(--motion-scale));
+  --normal:calc(230ms + 130ms * var(--motion-scale));
+  --slow:calc(420ms + 260ms * var(--motion-scale));
+}
+
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg-0);font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:var(--text-0);font-size:14px;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{color:inherit}
+svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.no-drag,.no-drag *{-webkit-app-region:no-drag}
+
+.glass-panel,.glass-card{background:linear-gradient(145deg,rgba(20,25,50,calc(var(--glass-opacity)*.72)),rgba(7,10,24,calc(var(--glass-opacity)*.94)));border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),var(--shadow-soft);backdrop-filter:blur(var(--ui-blur,8px)) saturate(125%);-webkit-backdrop-filter:blur(var(--ui-blur,8px)) saturate(125%)}
+.glass-card{position:relative;overflow:hidden;border-radius:var(--radius-lg)}
+.glass-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(128deg,rgba(255,255,255,.045),transparent 23%,transparent 70%,rgba(150,134,255,.035));opacity:.8}
+
+.shine-control{position:relative;overflow:hidden;isolation:isolate}
+.shine-control::after{content:"";position:absolute;z-index:2;top:-45%;bottom:-45%;left:-42%;width:28%;pointer-events:none;transform:skewX(-22deg) translateX(-220%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),rgba(217,225,255,.42),rgba(142,223,255,.16),transparent);filter:blur(.2px);opacity:0;transition:transform var(--slow) var(--ease),opacity var(--fast) ease}
+.shine-control:hover::after,.shine-control:focus-visible::after{opacity:calc(.35 + var(--glow-strength)*.65);transform:skewX(-22deg) translateX(650%)}
+
+.primary-button,.secondary-button,.ghost-button,.icon-button,.window-button,.workspace-pill,.nav-item,.tool-row{border:0;outline:0;cursor:pointer;transition:transform var(--normal) var(--ease),border-color var(--normal) ease,background var(--normal) ease,box-shadow var(--normal) ease,color var(--normal) ease}
+button:focus-visible{outline:2px solid rgba(104,232,255,.7);outline-offset:2px}
+.primary-button{display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:13px;background:linear-gradient(135deg,rgba(146,126,255,.94),rgba(99,115,255,.84));border:1px solid rgba(215,210,255,.34);box-shadow:0 14px 34px rgba(99,78,255,calc(.18 + var(--glow-strength)*.16)),inset 0 1px rgba(255,255,255,.19);font-weight:700;letter-spacing:.01em}
+.primary-button:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(99,78,255,calc(.25 + var(--glow-strength)*.18)),0 0 32px rgba(111,213,255,calc(var(--glow-strength)*.09)),inset 0 1px rgba(255,255,255,.24)}
+.primary-button:active{transform:translateY(0) scale(.985)}
+.secondary-button{padding:11px 14px;border-radius:12px;border:1px solid rgba(157,145,255,.26);background:linear-gradient(135deg,rgba(116,99,231,.24),rgba(55,65,128,.18));font-weight:650}
+.secondary-button:hover{transform:translateY(-1px);border-color:rgba(174,163,255,.52);box-shadow:0 0 24px rgba(132,112,255,calc(var(--glow-strength)*.14))}
+.ghost-button{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.075);color:var(--text-1)}
+.ghost-button:hover{background:rgba(255,255,255,.065);color:var(--text-0)}
+.icon-button{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.065);color:var(--text-1)}
+.icon-button:hover{transform:translateY(-1px);color:white;background:rgba(127,113,233,.13);border-color:rgba(161,151,255,.25)}
+.icon-button svg{width:18px;height:18px}
+
+.status-dot,.state-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.status-dot.online,.state-dot.ready{background:var(--mint);box-shadow:0 0 0 3px rgba(121,255,215,.07),0 0 12px rgba(121,255,215,.55)}
+.state-dot.planned{background:var(--accent);box-shadow:0 0 10px rgba(154,140,255,.45)}
+.separator{width:1px;height:13px;background:rgba(255,255,255,.12);display:inline-block}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em;color:#9aa7d0;text-transform:uppercase;display:flex;align-items:center;gap:8px}.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--cyan);box-shadow:0 0 11px rgba(104,232,255,.65)}
+
+body.reduced-effects *,body.reduced-effects *::before,body.reduced-effects *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.08s!important;scroll-behavior:auto!important}
+body.reduced-effects .glass-panel,body.reduced-effects .glass-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.reduced-effects .ambient-orb,body.reduced-effects .background-video{display:none!important}
+body.reduced-effects .shine-control::after{display:none}
+
+/* P023 long-session rendering guard: when the native webview is hidden/minimized,
+   stop decorative GPU work while backend jobs continue in Python. */
+body.app-inactive *,body.app-inactive *::before,body.app-inactive *::after{animation-play-state:paused!important}
+body.app-inactive .ambient-orb,body.app-inactive .background-video{visibility:hidden!important}

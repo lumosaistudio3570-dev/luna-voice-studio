@@ -1,0 +1,2 @@
+# BUILD MACHINE ONLY. Never copied into or installed by Client Release startup.
+PyInstaller==6.22.0

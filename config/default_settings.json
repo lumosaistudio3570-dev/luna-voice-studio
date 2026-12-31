@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "general": {
+    "language": "vi-VN",
+    "restore_last_workspace": true,
+    "first_run_completed": false
+  },
+  "appearance": {
+    "reduced_effects": false,
+    "background_type": "default",
+    "background_path": "",
+    "background_media_type": "default",
+    "darkness": 68,
+    "blur": 8,
+    "transparency": 82,
+    "glow": 72,
+    "motion": 70,
+    "online_images": true
+  },
+  "story": {
+    "words_per_minute": 150,
+    "saved_profiles": []
+  },
+  "voice": {
+    "provider": "luna_voice",
+    "production_silence_ms": 500,
+    "library_mode": "download_on_demand",
+    "runtime_policy": "standard_user_private"
+  },
+  "storage": {
+    "backup_retention": 10,
+    "log_retention_days": 14
+  },
+  "workspace": {
+    "current_id": "",
+    "last_view": "overview"
+  },
+  "performance": {
+    "adaptive_effects": true,
+    "hidden_poll_ms": 4000,
+    "wal_checkpoint_mb": 32
+  }
+}

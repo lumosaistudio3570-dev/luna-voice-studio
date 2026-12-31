@@ -1,0 +1,289 @@
+
+/* LUNA Story V28.11 · Appearance Theme System
+   Theme is driven by variables injected by app.js. No image assets. */
+
+:root{
+  --luna-theme-accent:#9a8cff;
+  --luna-theme-accent-strong:#b9adff;
+  --luna-theme-secondary:#68e8ff;
+  --luna-theme-accent-rgb:154,140,255;
+  --luna-theme-secondary-rgb:104,232,255;
+  --luna-theme-bg0:#040510;
+  --luna-theme-bg1:#080b19;
+  --luna-theme-bg2:#10162a;
+}
+
+html[data-luna-theme]{
+  accent-color:var(--luna-theme-accent);
+}
+html[data-luna-theme] body{
+  background:var(--luna-theme-bg0)!important;
+}
+
+/* Main background and ambient light now follow the selected theme. */
+html[data-luna-theme] .background-stack{
+  background:var(--luna-theme-bg0)!important;
+}
+html[data-luna-theme] .background-default{
+  background:
+    radial-gradient(circle at 77% 22%,rgba(var(--luna-theme-accent-rgb),.25),transparent 31%),
+    radial-gradient(circle at 18% 70%,rgba(var(--luna-theme-secondary-rgb),.12),transparent 34%),
+    linear-gradient(145deg,var(--luna-theme-bg0) 0%,var(--luna-theme-bg1) 46%,var(--luna-theme-bg0) 100%)!important;
+}
+html[data-luna-theme] .orb-one{background:var(--luna-theme-accent)!important}
+html[data-luna-theme] .orb-two{background:var(--luna-theme-secondary)!important}
+
+/* Brand / navigation */
+html[data-luna-theme] .luna-mark{
+  background:linear-gradient(145deg,rgba(var(--luna-theme-accent-rgb),.21),rgba(var(--luna-theme-secondary-rgb),.065))!important;
+  border-color:rgba(var(--luna-theme-accent-rgb),.26)!important;
+  box-shadow:0 0 28px rgba(var(--luna-theme-accent-rgb),calc(var(--glow-strength)*.16)),inset 0 1px rgba(255,255,255,.08)!important;
+}
+html[data-luna-theme] .luna-mark span:first-child{border-color:var(--luna-theme-accent-strong)!important;border-right-color:transparent!important}
+html[data-luna-theme] .luna-mark span:last-child{background:var(--luna-theme-secondary)!important;box-shadow:0 0 10px var(--luna-theme-secondary)!important}
+html[data-luna-theme] .brand-name strong{color:var(--luna-theme-accent-strong)!important}
+html[data-luna-theme] .notification-dot{
+  background:var(--luna-theme-accent)!important;
+  box-shadow:0 0 8px var(--luna-theme-accent)!important;
+}
+html[data-luna-theme] .profile-orb{
+  background:linear-gradient(145deg,var(--luna-theme-accent),color-mix(in srgb,var(--luna-theme-accent) 48%,#202744))!important;
+  box-shadow:0 0 17px rgba(var(--luna-theme-accent-rgb),.18)!important;
+}
+html[data-luna-theme] .count-pill{
+  background:rgba(var(--luna-theme-accent-rgb),.12)!important;
+  color:var(--luna-theme-accent-strong)!important;
+}
+
+/* Active navigation / tabs / selections throughout LUNA. */
+html[data-luna-theme] .nav-item.active,
+html[data-luna-theme] .story-tab.active,
+html[data-luna-theme] .v27-store-tab.active,
+html[data-luna-theme] .v288-main-tab.active,
+html[data-luna-theme] .voice-mode-tab.active,
+html[data-luna-theme] .mode-tab.active,
+html[data-luna-theme] .filter-chip.active,
+html[data-luna-theme] .journey-step.active{
+  background:linear-gradient(100deg,rgba(var(--luna-theme-accent-rgb),.17),rgba(var(--luna-theme-secondary-rgb),.055))!important;
+  border-color:rgba(var(--luna-theme-accent-rgb),.20)!important;
+  box-shadow:inset 3px 0 rgba(var(--luna-theme-accent-rgb),.82),0 8px 28px rgba(var(--luna-theme-accent-rgb),.07)!important;
+}
+html[data-luna-theme] .nav-item.active .nav-icon{
+  color:var(--luna-theme-accent-strong)!important;
+  background:rgba(var(--luna-theme-accent-rgb),.11)!important;
+  box-shadow:0 0 18px rgba(var(--luna-theme-accent-rgb),calc(var(--glow-strength)*.12))!important;
+}
+html[data-luna-theme] .nav-item.active .nav-index{color:var(--luna-theme-accent-strong)!important}
+
+/* Buttons */
+html[data-luna-theme] .primary-button{
+  background:linear-gradient(135deg,var(--luna-theme-accent),color-mix(in srgb,var(--luna-theme-accent) 70%,#465bd7))!important;
+  border-color:rgba(255,255,255,.19)!important;
+  box-shadow:0 14px 34px rgba(var(--luna-theme-accent-rgb),calc(.12 + var(--glow-strength)*.15)),inset 0 1px rgba(255,255,255,.19)!important;
+}
+html[data-luna-theme] .primary-button:hover{
+  box-shadow:
+    0 18px 42px rgba(var(--luna-theme-accent-rgb),calc(.18 + var(--glow-strength)*.17)),
+    0 0 32px rgba(var(--luna-theme-secondary-rgb),calc(var(--glow-strength)*.09)),
+    inset 0 1px rgba(255,255,255,.24)!important;
+}
+html[data-luna-theme] .secondary-button{
+  border-color:rgba(var(--luna-theme-accent-rgb),.26)!important;
+  background:linear-gradient(135deg,rgba(var(--luna-theme-accent-rgb),.22),rgba(var(--luna-theme-secondary-rgb),.07))!important;
+}
+html[data-luna-theme] .secondary-button:hover{
+  border-color:rgba(var(--luna-theme-accent-rgb),.50)!important;
+  box-shadow:0 0 24px rgba(var(--luna-theme-accent-rgb),calc(var(--glow-strength)*.13))!important;
+}
+html[data-luna-theme] .icon-button:hover{
+  background:rgba(var(--luna-theme-accent-rgb),.12)!important;
+  border-color:rgba(var(--luna-theme-accent-rgb),.24)!important;
+}
+
+/* Focus / selected fields */
+html[data-luna-theme] input:focus,
+html[data-luna-theme] textarea:focus,
+html[data-luna-theme] select:focus{
+  border-color:rgba(var(--luna-theme-accent-rgb),.34)!important;
+  box-shadow:0 0 0 3px rgba(var(--luna-theme-accent-rgb),.065)!important;
+  outline:none;
+}
+html[data-luna-theme] button:focus-visible{
+  outline-color:rgba(var(--luna-theme-secondary-rgb),.72)!important;
+}
+html[data-luna-theme] ::selection{
+  background:rgba(var(--luna-theme-accent-rgb),.32);
+  color:#fff;
+}
+
+/* Appearance controls */
+html[data-luna-theme] .sliders input[type=range]{
+  background:linear-gradient(90deg,var(--luna-theme-accent),var(--luna-theme-secondary))!important;
+}
+html[data-luna-theme] .sliders input[type=range]::-webkit-slider-thumb{
+  background:color-mix(in srgb,var(--luna-theme-accent-strong) 62%,#fff)!important;
+  border-color:color-mix(in srgb,var(--luna-theme-accent) 76%,#515575)!important;
+  box-shadow:0 0 12px rgba(var(--luna-theme-accent-rgb),.45)!important;
+}
+html[data-luna-theme] .switch input:checked+span{
+  background:rgba(var(--luna-theme-accent-rgb),.30)!important;
+  border-color:rgba(var(--luna-theme-accent-rgb),.38)!important;
+}
+html[data-luna-theme] .switch input:checked+span::after{
+  background:var(--luna-theme-accent-strong)!important;
+  box-shadow:0 0 10px rgba(var(--luna-theme-accent-rgb),.34)!important;
+}
+
+/* Progress / small accents used across modules. */
+html[data-luna-theme] .queue-bar span,
+html[data-luna-theme] .progress-track span,
+html[data-luna-theme] .batch-progress-track span,
+html[data-luna-theme] .automation-progress span{
+  background:linear-gradient(90deg,var(--luna-theme-accent),var(--luna-theme-secondary))!important;
+}
+html[data-luna-theme] .eyebrow-dot{
+  background:var(--luna-theme-secondary)!important;
+  box-shadow:0 0 11px rgba(var(--luna-theme-secondary-rgb),.65)!important;
+}
+
+/* Theme selector */
+.luna-theme-section{
+  padding-top:16px!important;
+}
+.luna-theme-heading{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.luna-theme-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:13px;
+}
+.luna-theme-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) 17px;
+  gap:9px;
+  align-items:center;
+  min-height:66px;
+  padding:8px;
+  text-align:left;
+  border-radius:13px;
+  border:1px solid rgba(255,255,255,.065);
+  background:rgba(255,255,255,.018);
+  color:var(--text-0);
+  cursor:pointer;
+  overflow:hidden;
+  transition:
+    transform var(--normal) var(--ease),
+    border-color var(--normal) ease,
+    background var(--normal) ease,
+    box-shadow var(--normal) ease;
+}
+.luna-theme-card:hover{
+  transform:translateY(-1px);
+  border-color:rgba(var(--luna-theme-accent-rgb),.25);
+  background:rgba(var(--luna-theme-accent-rgb),.035);
+}
+.luna-theme-card.active{
+  border-color:rgba(var(--luna-theme-accent-rgb),.44);
+  background:linear-gradient(135deg,rgba(var(--luna-theme-accent-rgb),.10),rgba(var(--luna-theme-secondary-rgb),.035));
+  box-shadow:0 8px 24px rgba(var(--luna-theme-accent-rgb),.08),inset 0 0 0 1px rgba(var(--luna-theme-accent-rgb),.055);
+}
+.luna-theme-preview{
+  position:relative;
+  display:block;
+  width:52px;
+  height:46px;
+  overflow:hidden;
+  border-radius:10px;
+  background:
+    radial-gradient(circle at 78% 22%,color-mix(in srgb,var(--preview-b) 42%,transparent),transparent 34%),
+    radial-gradient(circle at 18% 75%,color-mix(in srgb,var(--preview-a) 40%,transparent),transparent 37%),
+    var(--preview-bg);
+  border:1px solid rgba(255,255,255,.08);
+  box-shadow:inset 0 1px rgba(255,255,255,.04);
+}
+.luna-theme-preview i{
+  position:absolute;
+  display:block;
+  height:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+}
+.luna-theme-preview i:nth-child(1){left:7px;right:11px;top:10px}
+.luna-theme-preview i:nth-child(2){left:7px;width:22px;top:18px;background:var(--preview-strong)}
+.luna-theme-preview i:nth-child(3){left:7px;right:18px;bottom:9px;background:linear-gradient(90deg,var(--preview-a),var(--preview-b))}
+.luna-theme-preview em{
+  position:absolute;
+  width:10px;
+  height:10px;
+  right:7px;
+  top:7px;
+  border-radius:50%;
+  background:var(--preview-b);
+  box-shadow:0 0 10px color-mix(in srgb,var(--preview-b) 55%,transparent);
+}
+.luna-theme-copy{
+  min-width:0;
+}
+.luna-theme-copy strong,
+.luna-theme-copy small{
+  display:block;
+}
+.luna-theme-copy strong{
+  font-size:9.5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.luna-theme-copy small{
+  margin-top:4px;
+  font-size:7.5px;
+  color:#737d98;
+}
+.luna-theme-check{
+  display:grid;
+  place-items:center;
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  font-size:8px;
+  opacity:0;
+  color:#fff;
+  background:var(--luna-theme-accent);
+  transform:scale(.75);
+  transition:.15s ease;
+}
+.luna-theme-card.active .luna-theme-check{
+  opacity:1;
+  transform:scale(1);
+}
+.luna-theme-selected{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:9px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:rgba(255,255,255,.018);
+  border:1px solid rgba(255,255,255,.045);
+}
+.luna-theme-selected span{
+  font-size:7.5px;
+  color:#6f7893;
+}
+.luna-theme-selected strong{
+  font-size:8px;
+  color:var(--luna-theme-accent-strong);
+  text-align:right;
+}
+
+/* Keep drawer usable on narrow windows. */
+@media(max-width:560px){
+  .luna-theme-grid{grid-template-columns:1fr}
+}

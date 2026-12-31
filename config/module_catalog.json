@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "rule": "Modules communicate only through public boundaries. A PASS/protected module is changed only by an explicit module task with regression review.",
+  "modules": [
+    {
+      "id": "core",
+      "name": "Core Platform",
+      "phase": "foundation",
+      "dependencies": [],
+      "public_boundary": "Lifecycle, events, services, paths, contracts"
+    },
+    {
+      "id": "workspace",
+      "name": "Workspace Experience",
+      "phase": "foundation",
+      "dependencies": [
+        "core"
+      ],
+      "public_boundary": "First run, multi-workspace registry, recent project state, storage overview, safe cleanup and relink"
+    },
+    {
+      "id": "desktop_ui",
+      "name": "LUNA Desktop UI",
+      "phase": "interface",
+      "dependencies": [
+        "core"
+      ],
+      "public_boundary": "Native desktop shell + HTML/CSS/JS presentation, commercial product journey, adaptive density, DPI/readability/accessibility states and low-cost LUNA 3D Glass Glow presentation."
+    },
+    {
+      "id": "story_projects",
+      "name": "Story Projects",
+      "phase": "story",
+      "dependencies": [
+        "core"
+      ],
+      "public_boundary": "Voice project storage (voice_only projects) and project documents"
+    },
+    {
+      "id": "voice",
+      "name": "Voice Studio",
+      "phase": "production",
+      "dependencies": [
+        "core",
+        "story_projects"
+      ],
+      "public_boundary": "Voice Studio V20: chế độ đơn giản chọn phong cách đọc để LUNA tự map các control engine thật sự hỗ trợ; Một giọng/Multi-Voice giữ nguyên; Clone HQ local với kiểm tra mẫu, xác nhận quyền sử dụng bắt buộc, bản clone tạm, dán văn bản test + A/B, chỉ thêm vào Giọng của tôi sau khi người dùng duyệt; clone/model/runtime tải theo nhu cầu vào Shared Voice Core, không chạy pip khi startup."
+    },
+    {
+      "id": "data_safety",
+      "name": "Data Safety + Recovery",
+      "phase": "support",
+      "dependencies": [
+        "workspace",
+        "story_projects",
+        "voice"
+      ],
+      "public_boundary": "Protected user-data policy, pre-migration backup/recovery, file integrity Missing/Changed/Relink, destructive-action preview/confirm/undo, sanitized activity history and crash recovery reports."
+    },
+    {
+      "id": "security",
+      "name": "Security + Privacy",
+      "phase": "support",
+      "dependencies": [
+        "data_safety",
+        "voice"
+      ],
+      "public_boundary": "DOM/native bridge hardening, filesystem confinement, subprocess isolation and secret redaction."
+    },
+    {
+      "id": "performance",
+      "name": "Performance + Long Session",
+      "phase": "support",
+      "dependencies": [
+        "security",
+        "voice"
+      ],
+      "public_boundary": "Runtime metrics, SQLite/query tuning, long-session resource guards and UI visibility/minimized performance policy."
+    },
+    {
+      "id": "client_release",
+      "name": "Windows Client Release",
+      "phase": "release",
+      "dependencies": [
+        "core",
+        "security",
+        "data_safety"
+      ],
+      "public_boundary": "Frozen Windows x64 runtime/launcher, release manifest, immutable PROGRAM FILES and updater/cleaner boundary preserving USER DATA."
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "phase": "foundation",
+      "dependencies": [
+        "core"
+      ],
+      "public_boundary": "Versioned user configuration"
+    },
+    {
+      "id": "diagnostics",
+      "name": "Diagnostics",
+      "phase": "support",
+      "dependencies": [
+        "core"
+      ],
+      "public_boundary": "Sanitized health and support information"
+    }
+  ]
+}

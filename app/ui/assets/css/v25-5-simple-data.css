@@ -1,0 +1,40 @@
+/* LUNA V25.5 · global Simple UI + Data Manager */
+.luna-v255-controls{display:flex;align-items:center;gap:6px;margin-right:4px}
+.luna-v255-segment{display:flex;align-items:center;padding:3px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(13,16,30,.72)}
+.luna-v255-segment button{border:0;background:transparent;color:#7f899f;min-height:25px;padding:0 8px;border-radius:7px;font-size:9px;font-weight:850;letter-spacing:.04em;cursor:pointer}
+.luna-v255-segment button.active{color:#e9edff;background:rgba(123,140,255,.18);box-shadow:inset 0 0 0 1px rgba(123,140,255,.22)}
+.luna-data-drawer{width:min(520px,calc(100vw - 22px))!important}
+.luna-data-hero{padding:14px;border:1px solid rgba(83,224,164,.19);border-radius:14px;background:rgba(83,224,164,.045);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.luna-data-hero strong{display:block;font-size:13px}.luna-data-hero small{display:block;margin-top:3px;color:var(--text-muted);font-size:10px;line-height:1.4}
+.luna-data-lock{color:#79edbc;font-size:10px;font-weight:900;padding:6px 8px;border-radius:999px;background:rgba(83,224,164,.1);white-space:nowrap}
+.luna-data-section{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.075);border-radius:14px;background:rgba(255,255,255,.018)}
+.luna-data-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.luna-data-head strong{font-size:12px}.luna-data-head small{display:block;color:var(--text-muted);font-size:9px;margin-top:2px}
+.luna-data-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.luna-data-metric{padding:9px;border-radius:11px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.022)}
+.luna-data-metric span{display:block;color:#929bb0;font-size:8px;font-weight:800;text-transform:uppercase}.luna-data-metric b{display:block;margin-top:3px;font-size:13px}
+.luna-project-clean-list{display:grid;gap:7px;max-height:330px;overflow:auto;padding-right:3px}
+.luna-project-clean-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid rgba(255,255,255,.065);border-radius:11px;background:rgba(255,255,255,.018)}
+.luna-project-clean-row strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.luna-project-clean-row small{display:block;color:var(--text-muted);font-size:9px;margin-top:2px}
+.luna-data-empty{padding:13px;text-align:center;color:var(--text-muted);font-size:10px;border:1px dashed rgba(255,255,255,.08);border-radius:11px}
+.luna-data-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.luna-data-danger{border-color:rgba(255,92,118,.23)!important;color:#ff93a6!important}
+.luna-data-note{font-size:9px;line-height:1.5;color:var(--text-muted);margin-top:8px}
+html[data-luna-ui-mode="simple"] .workspace-header{min-height:auto!important}
+html[data-luna-ui-mode="simple"] .factory-header p,
+html[data-luna-ui-mode="simple"] .voice-header p,
+html[data-luna-ui-mode="simple"] .collector-header p,
+html[data-luna-ui-mode="simple"] .library-header p{display:none!important}
+html[data-luna-ui-mode="simple"] .factory-dashboard .factory-live{display:none!important}
+@media(max-width:760px){.luna-v255-controls{gap:3px}.luna-v255-segment button{padding:0 6px}.luna-data-metrics{grid-template-columns:1fr}}
+
+/* V27.4 Smart Storage */
+.luna-data-drawer{width:min(760px,calc(100vw - 22px))!important}
+.luna-storage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.luna-storage-card{position:relative;padding:14px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden}
+.luna-storage-card::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 0%,rgba(131,108,255,.09),transparent 42%)}
+.luna-storage-card-top{display:flex;align-items:center;gap:10px;position:relative}.luna-storage-card-top strong{display:block;font-size:12px}.luna-storage-card-top small{display:block;margin-top:3px;color:var(--text-muted);font-size:9px}
+.luna-storage-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(124,103,255,.11);border:1px solid rgba(124,103,255,.18);font-size:17px}
+.luna-storage-stat{display:flex;align-items:flex-end;justify-content:space-between;margin:14px 0 10px;position:relative}.luna-storage-stat b{font-size:18px}.luna-storage-stat span{font-size:9px;color:var(--text-muted)}
+.luna-storage-actions{display:flex;gap:7px;position:relative}.luna-storage-actions button{flex:1}
+.simple-work-actions .danger{border-color:rgba(255,86,115,.28)!important;color:#ff9bad!important;background:rgba(255,70,100,.04)!important}
+@media(max-width:760px){.luna-storage-grid{grid-template-columns:1fr}}

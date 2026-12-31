@@ -1,0 +1,223 @@
+/* P024 · Product UI/UX Final Polish
+   Commercial desktop pass: readability, hierarchy, hit targets, adaptive density,
+   first-time journey guidance and low-cost LUNA 3D/Glass/Glow refinement. */
+:root{
+  --ux-text:#f6f8ff;
+  --ux-muted:#9ca8c7;
+  --ux-dim:#7f8baa;
+  --ux-line:rgba(198,210,255,.12);
+  --ux-line-strong:rgba(174,165,255,.28);
+  --ux-focus:rgba(104,232,255,.78);
+  --ux-success:#82f1c7;
+  --ux-warning:#ffd08a;
+  --ux-danger:#ff96ae;
+  --ux-control-h:38px;
+  --ux-content-max:2200px;
+  --ux-panel-gap:14px;
+}
+
+/* Legibility + Unicode */
+html,body{font-family:"Segoe UI Variable","Segoe UI",Inter,"Noto Sans",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.45;text-rendering:optimizeLegibility}
+button,input,select,textarea{font-family:inherit;letter-spacing:normal}
+input,select,textarea{font-size:12px;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#6f7b9a;opacity:1}
+.workspace p,.drawer p,.first-run-card p,.automation-overlay p,.batch-story-overlay p,.prompt-studio-overlay p{font-size:12px;line-height:1.58;color:var(--ux-muted)}
+.workspace small,.drawer small,.first-run-card small,.automation-overlay small,.batch-story-overlay small,.prompt-studio-overlay small{font-size:10.5px;line-height:1.45}
+.workspace label>span,.drawer label>span,.automation-overlay label>span,.batch-story-overlay label>span{font-size:10.5px;line-height:1.3}
+.eyebrow{font-size:10px;line-height:1.2;letter-spacing:.14em}
+
+/* Consistent controls and hit targets */
+.primary-button,.secondary-button,.ghost-button{min-height:var(--ux-control-h);padding:9px 13px;border-radius:11px;justify-content:center}
+.primary-button.compact,.secondary-button.compact,.ghost-button.compact{min-height:34px;padding:7px 10px}
+.icon-button,.window-button{min-width:36px;min-height:36px}
+.tool-row{min-height:38px}
+.nav-item{min-height:54px}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed!important;opacity:.42!important;filter:saturate(.55);transform:none!important;box-shadow:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ux-focus)!important;outline-offset:2px!important}
+input,select,textarea{min-height:36px}
+textarea{padding:10px 11px}
+select{padding-right:30px}
+
+/* Product hierarchy */
+.workspace{padding:18px clamp(18px,2.2vw,38px) 28px;scroll-padding-top:78px}
+.workspace>.view,.workspace>.product-journey{width:min(100%,var(--ux-content-max));margin-inline:auto}
+.workspace-header,.export-header{margin-bottom:20px}
+.workspace-header h1,.export-header h1{font-size:clamp(26px,2.15vw,38px);line-height:1.1;margin:8px 0 7px;max-width:940px}
+.workspace-header p,.export-header p{max-width:920px}
+.glass-card{border-color:var(--ux-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 40px rgba(0,0,0,.2)}
+.glass-card::before{opacity:.55}
+.glass-card:hover{border-color:rgba(190,198,255,.16)}
+
+/* Sidebar terminology is the information architecture. */
+.sidebar{padding-top:12px}
+.main-nav{gap:4px}
+.nav-copy strong{font-size:12px;line-height:1.15;letter-spacing:.005em}
+.nav-copy small{font-size:9.5px!important;line-height:1.25;color:#7f8baa}
+.nav-index{font-size:9px}
+.nav-item.active{box-shadow:inset 3px 0 rgba(161,143,255,.9),0 8px 24px rgba(61,47,132,.08)}
+.tool-row{font-size:11px}
+.profile-copy strong{font-size:10.5px}
+.profile-copy small{font-size:9.5px!important}
+
+/* First-time journey: compact, always visible, never blocks work. */
+.product-journey{position:sticky;top:-18px;z-index:35;display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:17px;padding:8px 10px;border-radius:15px;background:linear-gradient(110deg,rgba(10,14,31,.96),rgba(14,19,40,.91));border:1px solid rgba(172,166,255,.14);box-shadow:0 12px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(min(var(--ui-blur,8px),10px)) saturate(120%)}
+.journey-now{min-width:0;padding:3px 8px;border-right:1px solid rgba(255,255,255,.07)}
+.journey-now .eyebrow{font-size:8.5px}
+.journey-now strong{display:block;margin-top:3px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e9e7ff}
+.journey-now small{display:block!important;margin-top:2px;font-size:9px!important;line-height:1.25;color:#7784a5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.journey-track{display:flex;gap:5px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:1px}
+.journey-track::-webkit-scrollbar{display:none}
+.journey-step{position:relative;display:grid;grid-template-columns:auto auto;align-items:center;gap:5px;flex:0 0 auto;min-height:32px;padding:6px 8px;border-radius:10px;border:1px solid transparent;background:transparent;color:#7884a3;cursor:pointer;transition:background var(--fast) ease,border-color var(--fast) ease,color var(--fast) ease,transform var(--fast) var(--ease)}
+.journey-step span{display:grid;place-items:center;width:19px;height:19px;border-radius:7px;background:rgba(255,255,255,.04);font-size:8px;font-weight:800;color:#8995b6}
+.journey-step strong{font-size:9.5px;font-weight:700;white-space:nowrap}
+.journey-step:hover{color:#eef1ff;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.07);transform:translateY(-1px)}
+.journey-step.active{color:#f3f3ff;background:linear-gradient(135deg,rgba(131,111,255,.16),rgba(73,179,218,.07));border-color:rgba(169,156,255,.22)}
+.journey-step.active span{color:#d8d2ff;background:rgba(137,117,255,.16);box-shadow:0 0 15px rgba(125,105,255,.12)}
+.journey-step.done{color:#a3b0cb}
+.journey-step.done span{color:var(--ux-success);background:rgba(85,218,171,.08)}
+
+/* Empty, loading, error and disabled states read like product guidance. */
+.library-empty,.story-empty,.voice-empty,.scene-empty,.production-empty,.automation-empty,.batch-empty,.queue-empty,.workspace-empty,.library-detail-empty,.writer-empty{border-color:rgba(155,174,232,.16)!important;background:linear-gradient(145deg,rgba(55,73,123,.045),rgba(9,14,30,.18));color:var(--ux-muted)!important}
+.library-empty strong,.story-empty strong,.voice-empty strong,.scene-empty strong,.production-empty strong,.automation-empty strong,.batch-empty strong,.queue-empty strong,.workspace-empty strong,.library-detail-empty strong,.writer-empty strong{color:var(--ux-text);font-size:13px}
+.metric-badge{min-height:24px;display:inline-flex;align-items:center;justify-content:center;padding-inline:8px;font-size:9px;letter-spacing:.08em}
+.metric-badge.ready{color:var(--ux-success)}
+.danger,.error{--ux-state-color:var(--ux-danger)}
+
+/* Forms become scannable rather than prototype-dense. */
+.collector-textarea{font-size:12.5px;line-height:1.55}
+.collector-language span,.library-field>span,.story-config-grid label>span,.story-document-toolbar label>span,.planner-toolbar label>span,.writer-toolbar label>span,.memory-toolbar label>span,.final-toolbar label>span{font-size:10px!important}
+.collector-select,.library-mini-input,.library-mini-select,.workspace-inline-input{font-size:11px!important}
+.collector-list-head{font-size:9.5px!important;letter-spacing:.08em}
+.collector-video-copy strong,.library-card strong,.library-row strong{font-size:11.5px!important;line-height:1.3}
+.collector-video-copy small,.library-card small,.library-row small{font-size:9.8px!important}
+.library-batchbar,.collector-results-footer{gap:10px}
+.library-batch-actions{gap:6px}
+
+/* Story Studio readability: prior iterations intentionally packed data too tightly. */
+.story-tab strong{font-size:10.5px!important}
+.story-tab small{font-size:8.8px!important}
+.story-panel-heading h2,.planner-heading h2,.writer-heading h2,.memory-heading h2{font-size:18px!important;line-height:1.2}
+.story-panel-heading p,.planner-heading p,.writer-heading p,.memory-heading p{font-size:11px!important;line-height:1.5}
+.story-config-grid input,.story-config-grid select,.story-config-grid textarea,.planner-toolbar input,.planner-toolbar select,.writer-toolbar input,.writer-toolbar select,.memory-toolbar input,.memory-toolbar select,.analyzer-transform-grid textarea,.analyzer-json-editor{font-size:11px!important}
+.story-source-item strong,.planner-part-copy strong,.writer-part-copy strong,.memory-fact-copy strong{font-size:11px!important}
+.story-source-item small,.planner-part-copy small,.writer-part-copy small,.memory-fact-copy small{font-size:9.5px!important}
+
+/* Prompt/AI tools remain dense but no 6–8px production text. */
+.prompt-studio-window,.ai-drawer{font-size:12px}
+.prompt-studio-window small,.ai-drawer small{font-size:9.5px!important}
+.prompt-studio-window input,.prompt-studio-window select,.prompt-studio-window textarea,.ai-drawer input,.ai-drawer select,.ai-drawer textarea{font-size:10.5px!important}
+.prompt-template-item strong,.prompt-workflow-node strong,.ai-request-top strong{font-size:10px!important}
+.prompt-template-item small,.prompt-workflow-node small,.ai-request-item small{font-size:9px!important}
+
+/* Voice/Scene/Production/Export alignment and commercial density. */
+.voice-view,.scene-view,.export-view{--border-soft:rgba(190,205,255,.12);--text-muted:var(--ux-muted);--text-primary:var(--ux-text)}
+.voice-project-bar,.scene-project-bar,.export-config{gap:10px}
+.voice-item,.scene-item,.export-history-item,.production-asset-item{border-color:var(--ux-line)}
+.voice-tags span,.voice-part-state,.scene-chip,.automation-node,.automation-item-status{font-size:9.5px!important}
+.scene-editor-grid input,.scene-editor-grid textarea,.scene-editor-grid select,.export-config select{font-size:11px!important}
+.production-section-head p,.scene-editor-head p,.voice-production-head p{font-size:11px!important}
+
+/* Progress should be visible but not visually noisy. */
+.progress-track,.collector-progress-track,.automation-progress,.batch-progress-track{min-height:6px;background:rgba(255,255,255,.07)}
+.progress-track span,.collector-progress-track span,.automation-progress span,.batch-progress-track span{transition:width .24s var(--ease)}
+
+/* Confirmation and destructive actions. */
+button.danger,.ghost-button.danger{color:#ffafc0;border-color:rgba(255,109,148,.2);background:rgba(255,92,129,.045)}
+button.danger:hover,.ghost-button.danger:hover{color:#ffd0da;border-color:rgba(255,109,148,.35);background:rgba(255,92,129,.08)}
+
+/* Scrollbars are intentionally quiet and consistent. */
+*{scrollbar-width:thin;scrollbar-color:rgba(143,132,213,.28) transparent}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-thumb{background:rgba(143,132,213,.26);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:rgba(161,149,233,.38);background-clip:padding-box}
+
+/* LUNA signature stays, but decorative layers never beat content. */
+.background-noise{opacity:.022}
+.ambient-orb{opacity:calc(.025 + var(--glow-strength)*.055);filter:blur(100px)}
+.shine-control::after{opacity:0;mix-blend-mode:screen}
+.shine-control:hover::after,.shine-control:focus-visible::after{opacity:calc(.22 + var(--glow-strength)*.38)}
+.glass-card::before{mix-blend-mode:screen}
+
+/* Low-power / high-DPI policy: reduce costly effects automatically without disabling jobs. */
+body.ux-low-power .ambient-orb,body.ux-high-dpi .ambient-orb{opacity:calc(.015 + var(--glow-strength)*.025);filter:blur(72px);animation:none}
+body.ux-low-power .background-noise{display:none}
+body.ux-low-power .glass-panel,body.ux-low-power .glass-card,body.ux-high-dpi .glass-panel,body.ux-high-dpi .glass-card{backdrop-filter:blur(min(var(--ui-blur,8px),6px)) saturate(112%);-webkit-backdrop-filter:blur(min(var(--ui-blur,8px),6px)) saturate(112%)}
+body.ux-low-power .shine-control::after{display:none}
+body.app-inactive .product-journey{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* Full HD / 2K / 4K: increase usable breathing room without stretching content forever. */
+@media(min-width:1920px){
+  :root{--ux-panel-gap:16px}
+  .app-shell{grid-template-columns:246px minmax(0,1fr)}
+  .workspace{padding-inline:clamp(30px,2.4vw,56px)}
+  .workspace-header h1,.export-header h1{font-size:38px}
+  .product-journey{grid-template-columns:220px minmax(0,1fr);padding:9px 12px}
+  .journey-step{padding-inline:10px}
+}
+@media(min-width:2560px){
+  .workspace>.view,.workspace>.product-journey{max-width:2100px}
+  .workspace{padding-top:24px}
+  .product-journey{top:-24px}
+  .glass-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 52px rgba(0,0,0,.19)}
+}
+@media(min-width:3200px){
+  :root{--ux-content-max:2280px}
+  .app-shell{grid-template-columns:258px minmax(0,1fr)}
+}
+
+/* 1366×768 target: preserve readable controls by reducing decoration, not font size. */
+@media(max-width:1450px){
+  .app-shell{grid-template-columns:214px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr) 32px;padding:6px;gap:6px}
+  .titlebar{border-radius:15px;grid-template-columns:235px minmax(210px,.8fr) minmax(300px,1fr)}
+  .sidebar{border-radius:18px;padding:10px 7px 8px}
+  .workspace{border-radius:19px;padding:14px 18px 22px;scroll-padding-top:68px}
+  .product-journey{top:-14px;grid-template-columns:155px minmax(0,1fr);margin-bottom:14px;padding:6px 8px}
+  .journey-now small{display:none!important}
+  .journey-step{min-height:30px;padding:5px 7px}
+  .journey-step strong{font-size:9px}
+  .workspace-header,.export-header{margin-bottom:16px}
+  .workspace-header h1,.export-header h1{font-size:clamp(25px,2vw,31px)}
+  .workspace-header p,.export-header p{font-size:11px}
+  .nav-item{min-height:49px}
+  .nav-copy strong{font-size:11px}
+  .nav-copy small{font-size:8.8px!important}
+  .profile-card{padding:8px}
+}
+@media(max-height:820px){
+  .workspace{padding-top:12px}
+  .product-journey{top:-12px;margin-bottom:12px}
+  .journey-now .eyebrow{display:none}
+  .workspace-header h1,.export-header h1{margin-top:6px}
+  .workspace-header,.export-header{margin-bottom:14px}
+  .glass-card{box-shadow:inset 0 1px rgba(255,255,255,.035),0 10px 28px rgba(0,0,0,.16)}
+}
+@media(max-width:1180px){
+  .product-journey{grid-template-columns:1fr}
+  .journey-now{display:flex;align-items:center;gap:8px;border-right:0;border-bottom:1px solid rgba(255,255,255,.06);padding:2px 4px 6px}
+  .journey-now .eyebrow{display:none}
+  .journey-now strong{font-size:10.5px}
+  .journey-track{padding-top:1px}
+}
+@media(max-width:900px){
+  .product-journey{padding:6px;gap:4px}
+  .journey-step strong{display:none}
+  .journey-step{grid-template-columns:1fr;min-width:30px;padding:5px}
+  .journey-step span{width:20px;height:20px}
+  .workspace{padding-inline:14px}
+}
+
+/* 150–200% DPI: CSS pixels already scale; this keeps effects cheaper and controls spacious. */
+@media(min-resolution:144dpi){
+  :root{--ux-control-h:40px}
+  .glass-panel,.glass-card{backdrop-filter:blur(min(var(--ui-blur,8px),7px)) saturate(116%);-webkit-backdrop-filter:blur(min(var(--ui-blur,8px),7px)) saturate(116%)}
+  .shine-control::after{filter:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.08s!important}
+  .shine-control::after,.ambient-orb{display:none!important}
+}
+@media(prefers-contrast:more){
+  :root{--ux-muted:#b8c1d9;--ux-line:rgba(220,226,255,.22)}
+  .glass-panel,.glass-card{border-color:var(--ux-line)}
+}

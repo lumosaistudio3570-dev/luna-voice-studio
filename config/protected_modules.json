@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "protected": [
+    "core",
+    "workspace",
+    "desktop_ui",
+    "story_projects",
+    "voice",
+    "data_safety",
+    "security",
+    "performance",
+    "client_release"
+  ],
+  "policy": "A module is added here only after its checkpoint passes. Future tasks must use its public contract unless an explicit repair/migration task authorizes modification."
+}

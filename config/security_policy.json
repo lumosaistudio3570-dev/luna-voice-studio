@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "product": "LUNA Story Studio",
+  "principles": {
+    "html_native_bridge": "Explicit commands only; arbitrary filesystem paths from page JavaScript are not accepted for file/relink operations.",
+    "workspace": "Workspace data may never overlap program/runtime/database/cache/log/temp/backup/checkpoint boundaries.",
+    "subprocess": "No shell=True, no user-built shell command strings, no inherited API credentials in helper-process environments.",
+    "credentials": "Provider secrets stay in the credential boundary and are redacted from UI errors, history, diagnostics and exports.",
+    "exports": "Only explicitly selected project production data is exported; secret-like keys/values are redacted.",
+    "dependencies": "Runtime dependencies must come from normal package indexes with explicit version constraints; VCS/direct URL requirements are rejected."
+  }
+}

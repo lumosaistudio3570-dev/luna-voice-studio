@@ -1,0 +1,2 @@
+# BUILD MACHINE ONLY. These packages are never installed on the client at startup.
+pyinstaller>=6.11,<7

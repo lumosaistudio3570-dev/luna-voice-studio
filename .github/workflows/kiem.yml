@@ -1,0 +1,59 @@
+name: Dựng và thử
+on:
+  push: { branches: [main] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, macos-15-intel] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Dựng .app và .dmg
+        run: chmod +x release/macos/build.sh && ./release/macos/build.sh
+      - name: Cài từ .dmg như người dùng
+        run: |
+          hdiutil attach dist/*.dmg -mountpoint /tmp/luna -nobrowse
+          cp -R "/tmp/luna/LUNA Voice Studio.app" /Applications/
+          hdiutil detach /tmp/luna
+          du -sh "/Applications/LUNA Voice Studio.app"
+      - name: Tải và đọc thử sáu bộ giọng bằng bản đã cài
+        run: python tests/thu_giong.py ket-qua/giong "/Applications/LUNA Voice Studio.app/Contents/MacOS/LUNA Voice Studio"
+      - name: Mở bản đã cài
+        if: always()
+        run: |
+          mkdir -p ket-qua/ung-dung
+          open "/Applications/LUNA Voice Studio.app"; sleep 25
+          screencapture -x ket-qua/ung-dung/dang-mo.png || true
+          pgrep -fl "LUNA Voice Studio" | tee ket-qua/ung-dung/tien-trinh.txt
+          pkill -f "LUNA Voice Studio" || true; sleep 5
+          cp -R "$HOME/Library/Application Support/LUNA Story Studio/logs" ket-qua/ung-dung/logs || true
+      - name: Bấm giao diện từ mã nguồn
+        if: always()
+        run: |
+          python -m pip install -q "pywebview==6.2.1"
+          python tests/thu_giao_dien.py ket-qua/giao-dien ket-qua/giong/Piper.wav
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "ket-qua-${{ matrix.os }}", path: ket-qua, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "bo-cai-${{ matrix.os }}", path: dist, retention-days: 14 }
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tải và đọc thử từ mã nguồn
+        env: { PYTHONUTF8: '1' }
+        run: python tests/thu_giong.py ket-qua
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ket-qua-windows, path: ket-qua, retention-days: 7 }

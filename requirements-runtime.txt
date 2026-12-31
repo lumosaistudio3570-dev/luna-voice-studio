@@ -1,0 +1,3 @@
+# SOURCE/DEVELOPMENT runtime only. Windows Client Release bundles these dependencies.
+# No pip/npm install runs at Client Release startup.
+pywebview>=6.2.1,<7

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "product": "LUNA Voice Studio",
+  "product_id": "luna-story-studio",
+  "release_version": "0.25.0",
+  "target": {
+    "os": "Windows 10/11",
+    "architecture": "x64",
+    "packaging": "onedir",
+    "executable": "LUNA Story Studio.exe"
+  },
+  "required_program_trees": [
+    "_internal/app/ui/assets",
+    "_internal/config",
+    "_internal/runtime/webview2"
+  ],
+  "required_program_files": [
+    "LUNA Story Studio.exe",
+    "_internal/config/module_catalog.json",
+    "_internal/config/default_settings.json",
+    "_internal/config/protected_modules.json",
+    "_internal/config/release_target.json",
+    "_internal/config/security_policy.json",
+    "_internal/config/client_release_manifest.json",
+    "_internal/runtime/webview2/msedgewebview2.exe"
+  ],
+  "runtime_dependencies": [
+    {
+      "name": "CPython",
+      "delivery": "bundled by PyInstaller",
+      "client_install_required": false
+    },
+    {
+      "name": "pywebview",
+      "version": "6.2.1",
+      "delivery": "bundled",
+      "client_install_required": false
+    },
+    {
+      "name": "yt-dlp",
+      "version": "2026.7.4",
+      "delivery": "bundled",
+      "client_install_required": false
+    },
+    {
+      "name": "youtube-transcript-api",
+      "version": "1.2.4",
+      "delivery": "bundled",
+      "client_install_required": false
+    },
+    {
+      "name": "Microsoft WebView2 Fixed Version Runtime x64",
+      "delivery": "bundled under _internal/runtime/webview2",
+      "client_install_required": false
+    },
+    {
+      "name": ".NET Framework 4.6.2+",
+      "delivery": "Windows component required by pywebview Windows backend",
+      "client_install_required": "normally present on supported Windows 10/11"
+    }
+  ],
+  "required_modules": [
+    "core",
+    "workspace",
+    "desktop_ui",
+    "story_projects",
+    "voice",
+    "data_safety",
+    "security",
+    "performance",
+    "client_release"
+  ],
+  "protected_user_data": [
+    "%LOCALAPPDATA%\\LUNA Story Studio\\database",
+    "%LOCALAPPDATA%\\LUNA Story Studio\\backups",
+    "%LOCALAPPDATA%\\LUNA Story Studio\\checkpoints",
+    "%LOCALAPPDATA%\\LUNA Story Studio\\secrets",
+    "workspace/References",
+    "workspace/Projects",
+    "workspace/Voice",
+    "workspace/Assets",
+    "workspace/Exports"
+  ],
+  "update_contract": {
+    "replace_program_files_only": true,
+    "never_delete_user_data": true,
+    "database_migration_backup_required": true,
+    "rollback_program_files_independent_from_user_data": true
+  },
+  "optional_features": {
+    "ai_without_credentials": "UNAVAILABLE_ONLY; local Collector/Library/Project remain usable",
+    "voice_provider_unavailable": "UNAVAILABLE_ONLY; Story/Library remain usable"
+  },
+  "forbidden_release_content": [
+    "credentials",
+    "api keys",
+    "authorization headers",
+    "workspace databases",
+    "user settings",
+    "user transcripts",
+    "user voice",
+    "user assets",
+    "user exports",
+    "cache",
+    "logs",
+    "temp",
+    "tests",
+    "dev build tools",
+    "Whisper",
+    "Faster-Whisper",
+    "ASR models"
+  ]
+}

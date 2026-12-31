@@ -1,0 +1,42 @@
+/* Patch 012 — Static Galaxy surfaces, scoped to the existing desktop shell. */
+body.luna-focused {--galaxy-accent:var(--luna-theme-accent-strong,#b7cbff);--galaxy-rgb:var(--luna-theme-accent-rgb,131,156,255);--galaxy-secondary:var(--luna-theme-secondary-rgb,177,140,247);--pro-bg:var(--luna-theme-bg0,#090d26);--pro-side:var(--luna-theme-bg1,#10152c);--pro-card:var(--luna-theme-bg2,#141932);--pro-line:rgba(var(--galaxy-rgb),.19);--pro-text:#f1f4ff;--pro-muted:#b3bdd5}
+html body.luna-focused .titlebar,html body.luna-focused .sidebar,html body.luna-focused .statusbar {background:var(--pro-side)!important}
+html body.luna-focused .workspace {background:var(--pro-bg)!important}
+body.luna-focused .brand-lockup{gap:10px;min-width:0}
+.galaxy-brand-icon{width:42px;height:42px;flex:none;display:block}
+body.luna-focused .brand-name{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:12px;letter-spacing:.045em}
+.galaxy-wordmark{width:65px;height:auto;display:block;flex:none}
+.galaxy-version{display:inline-block;color:#e0e7ff;font-size:10px;letter-spacing:.02em;background:#2b355c;border:1px solid #536a9e;border-radius:5px;padding:2px 5px;margin-left:3px}
+body.luna-focused .brand-subtitle{font-size:11px;color:var(--pro-muted);margin-top:3px}
+body.luna-focused .titlebar{grid-template-columns:minmax(245px,1fr) minmax(0,.7fr) auto}
+body.luna-focused .galaxy-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:25px 26px;margin:0 0 18px;border:1px solid rgba(var(--galaxy-rgb),.35);border-radius:15px;background:radial-gradient(ellipse at 90% 0,rgba(var(--galaxy-secondary),.2),transparent 72%),linear-gradient(115deg,rgba(var(--galaxy-rgb),.14),var(--pro-card));box-shadow:inset 0 1px rgba(220,233,255,.13)}
+.galaxy-kicker{color:var(--galaxy-accent);font-size:10px;font-weight:700;letter-spacing:.12em}
+body.luna-focused .galaxy-hero h2{font-size:clamp(19px,2vw,28px);margin:8px 0;color:var(--pro-text)}
+.galaxy-hero p{margin:0;color:var(--pro-muted);font-size:13px}
+.galaxy-wave{width:min(30%,220px);height:auto;flex:none;fill:var(--galaxy-accent);stroke:none;opacity:.72}
+html body.luna-focused .pro-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body.luna-focused .pro-metrics article,html body.luna-focused .pro-quick button,html body.luna-focused .pro-job{background:var(--pro-card);border:1px solid var(--pro-line);border-radius:12px;box-shadow:inset 0 1px rgba(220,233,255,.055)}
+html body.luna-focused .pro-quick button:first-child{background:linear-gradient(120deg,rgba(var(--galaxy-rgb),.25),var(--pro-card));border-color:rgba(var(--galaxy-rgb),.4)}
+html body.luna-focused .pro-quick button:hover{border-color:var(--galaxy-accent)}
+html body.luna-focused .voice-item,html body.luna-focused .v289-repo-card{background:linear-gradient(145deg,rgba(var(--galaxy-rgb),.075),transparent 64%),var(--pro-card);border-color:var(--pro-line);border-radius:13px;box-shadow:inset 0 1px rgba(220,233,255,.06)!important;transform:none!important}
+html body.luna-focused .voice-item.selected{border-color:var(--galaxy-accent)!important;background:linear-gradient(135deg,rgba(var(--galaxy-rgb),.18),var(--pro-card))!important}
+html body.luna-focused .glass-card{border-radius:15px;border-color:var(--pro-line);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* No pointer tracking; only short, event-driven edge light. */
+html body.luna-focused[data-galaxy-effective="premium"] :is(.voice-item,.v289-repo-card,.pro-quick button):hover{border-color:rgba(var(--galaxy-rgb),.65)!important;box-shadow:inset 0 1px rgba(220,233,255,.20),0 0 14px rgba(var(--galaxy-rgb),.13)!important}
+html body.luna-focused[data-galaxy-effective="premium"] :is(.voice-item,.v289-repo-card,.pro-quick button){transition:border-color .14s ease,box-shadow .14s ease!important}
+html body.luna-focused[data-galaxy-effective="premium"] .primary-button.shine-control:hover::after{transition:transform .35s ease,opacity .14s ease;opacity:.3}
+html body.luna-focused[data-galaxy-effective="light"] :is(.voice-item,.v289-repo-card,.pro-quick button,.glass-card,.primary-button,.secondary-button){box-shadow:none!important;transform:none!important;transition:none!important}
+html body.luna-focused[data-galaxy-effective="light"] :is(.shine-control,.voice-item,.v289-repo-card,.glass-card)::before,html body.luna-focused[data-galaxy-effective="light"] :is(.shine-control,.voice-item,.v289-repo-card,.glass-card)::after{display:none!important}
+html body.luna-focused[data-galaxy-effective="light"] .galaxy-hero{background:var(--pro-card);box-shadow:none}
+html body.luna-focused[data-galaxy-effective="light"] .galaxy-wave{opacity:.42}
+.galaxy-fx-settings select{display:block;width:100%;margin:8px 0;padding:10px;color:var(--pro-text);background:var(--pro-card);border:1px solid var(--pro-line);border-radius:8px}
+.galaxy-fx-settings small{color:var(--pro-muted);display:block;line-height:1.5}
+@media(max-width:1200px){html body.luna-focused .pro-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body.luna-focused .titlebar{grid-template-columns:minmax(245px,1fr) minmax(0,.5fr) auto}}
+@media(max-width:760px){.galaxy-wave{display:none}body.luna-focused .galaxy-hero{padding:16px}html body.luna-focused .pro-metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html body.luna-focused :is(.voice-item,.v289-repo-card,.pro-quick button,.primary-button){transition:none!important;transform:none!important}html body.luna-focused .shine-control::after{display:none!important}}
+html body.luna-focused :is(.titlebar,.sidebar,.statusbar){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body.luna-focused .workspace-pill{min-width:0;max-width:100%}
+html body.luna-focused .titlebar-center{min-width:0}
+@media(max-width:1050px){body.luna-focused .titlebar{grid-template-columns:minmax(0,1fr) auto}body.luna-focused .titlebar-center{display:none}}
+/* Closed community overlays must never paint during startup. */
+body.luna-focused .luna-support-overlay:not(.open),body.luna-focused .luna-qr-overlay:not(.open){display:none!important}

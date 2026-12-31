@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+.build/
+release/generated/
+*.log
+.DS_Store
+
+# Mã QR ủng hộ không nằm trong kho công khai
+app/ui/assets/community/*.jpeg
+ket-qua/

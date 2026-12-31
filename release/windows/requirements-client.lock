@@ -1,0 +1,3 @@
+# Direct production dependencies. Build script freezes the resolved transitive tree
+# before installing build-only tooling, then ships the frozen list with the client.
+pywebview==6.2.1

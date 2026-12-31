@@ -1,0 +1,162 @@
+/* V25.1 release UX hotfix: responsive 1-Click audio controls + locked future modules. */
+
+/* Keep V25 audio factory controls readable at desktop widths and when Windows DPI is >100%. */
+.simple-factory-audio,
+.simple-factory-audio-row,
+.simple-audio-output,
+.factory-audio-config,
+[data-factory-audio],
+.story-audio-factory {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* V25 injected controls can arrive with varying parent class names across cumulative patches.
+   Target the known story card by its controls and make the direct row wrap safely. */
+#simpleAutoVoiceEnabled,
+#simpleAutoVoiceSelect,
+#simpleAudioFolder,
+#simpleAudioFolderChoose,
+#simpleAudioFolderOpen,
+#simpleAudioFolderProject,
+#simpleMergeAudio,
+#storyAudioOutputFolder,
+#storyChooseAudioOutputFolder,
+#storyOpenAudioOutputFolder {
+  max-width: 100%;
+}
+
+#simpleAutoVoiceEnabled ~ *,
+#simpleAudioFolder ~ * {
+  min-width: 0;
+}
+
+/* Generic overflow guard for the configuration cards introduced by V25. */
+.story-view .glass-card,
+.story-view .simple-story-card,
+.story-view .simple-setting-card,
+.story-view .simple-output-card {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.story-view .simple-setting-grid,
+.story-view .simple-output-grid,
+.story-view .simple-audio-grid,
+.story-view .factory-audio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: 14px !important;
+  align-items: stretch !important;
+}
+
+.story-view button,
+.story-view select,
+.story-view label,
+.story-view .secondary-button,
+.story-view .primary-button {
+  min-width: 0;
+}
+
+/* Voice result action */
+#voiceSingleCreateCard .voice-handoff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+#voiceOpenOutputFolder { flex: 1 1 210px; }
+
+/* Production / Export are visible as roadmap items but intentionally non-interactive. */
+.nav-item.luna-dev-locked,
+.journey-step.luna-dev-locked,
+.story-tab.luna-dev-locked {
+  opacity: .55;
+  cursor: not-allowed !important;
+  filter: saturate(.55);
+  position: relative;
+}
+.nav-item.luna-dev-locked .nav-copy small,
+.journey-step.luna-dev-locked strong,
+.story-tab.luna-dev-locked strong {
+  opacity: .85;
+}
+.luna-dev-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border: 1px solid rgba(167,139,250,.38);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  color: #c4b5fd;
+  background: rgba(124,58,237,.12);
+}
+
+.luna-dev-overlay {
+  margin: 22px;
+  padding: 28px;
+  border: 1px solid rgba(139,92,246,.28);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(31,29,58,.92), rgba(10,12,29,.92));
+  text-align: center;
+}
+.luna-dev-overlay h2 { margin: 8px 0; }
+.luna-dev-overlay p { margin: 0 auto; max-width: 620px; opacity: .72; line-height: 1.65; }
+
+@media (max-width: 1180px) {
+  .story-view .simple-setting-grid,
+  .story-view .simple-output-grid,
+  .story-view .simple-audio-grid,
+  .story-view .factory-audio-grid {
+    grid-template-columns: 1fr !important;
+  }
+  #voiceSingleCreateCard .voice-handoff-actions { flex-direction: column; }
+}
+
+/* Exact V25 Story card layout repair. */
+.simple-auto-options .simple-txt-folder.simple-audio-factory {
+  display: grid !important;
+  grid-template-columns: minmax(240px, .9fr) minmax(320px, 1.3fr) !important;
+  gap: 16px 18px !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  padding: 22px 24px !important;
+  box-sizing: border-box !important;
+}
+.simple-audio-factory > :first-child,
+.simple-audio-factory > :nth-child(4),
+.simple-audio-factory > :last-child {
+  min-width: 0 !important;
+}
+.simple-audio-factory .simple-check,
+.simple-audio-factory .simple-source-actions {
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.simple-audio-factory .simple-source-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+.simple-audio-factory .simple-source-actions select,
+.simple-audio-factory .simple-source-actions button {
+  flex: 1 1 150px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+}
+.simple-audio-factory > :last-child {
+  grid-column: 1 / -1 !important;
+}
+@media (max-width: 1120px) {
+  .simple-auto-options .simple-txt-folder.simple-audio-factory {
+    grid-template-columns: 1fr !important;
+  }
+  .simple-audio-factory > :last-child { grid-column: auto !important; }
+}

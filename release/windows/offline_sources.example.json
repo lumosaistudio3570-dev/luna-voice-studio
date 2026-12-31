@@ -1,0 +1,6 @@
+{
+  "voices": [],
+  "engine_settings": {},
+  "assets": {},
+  "notes": "Empty by design. After explicit rights and asset review, save as offline_sources.json. assets maps relative paths to {sha256: 64 lowercase hex, reuse_local: true and/or url: HTTPS}. Include all dependencies, licenses, portable Python, model data and FFmpeg. Never copy user references or venvs."
+}
