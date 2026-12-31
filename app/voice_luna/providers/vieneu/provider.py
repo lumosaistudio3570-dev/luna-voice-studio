@@ -25,9 +25,11 @@ VIENEU_PINS = (
     "tokenizers==0.23.3", "onnxruntime==1.32.0", "numpy==2.5.5", "huggingface_hub==2.6.0",
     "librosa==1.0.1", "soundfile==0.14.0", "soxr==1.2.0", "PyYAML==6.0.4", "gradio==6.33.0", "perth==1.0.0",
 )
-if platform.system() == "Darwin" and platform.machine().lower() == "x86_64":
-    # onnxruntime no longer ships wheels for Intel Macs after 1.23.2.
-    VIENEU_PINS = tuple("onnxruntime==1.23.2" if p.startswith("onnxruntime==") else p for p in VIENEU_PINS)
+INTEL_MAC = sys.platform == "darwin" and platform.machine().lower() == "x86_64"
+# The newest versions of these no longer ship wheels for Intel Macs; this set is the last that does.
+INTEL_MAC_PINS = ("onnxruntime==1.23.2", "llvmlite==0.45.1", "numba==0.62.1", "numpy==2.3.5")
+if INTEL_MAC:
+    VIENEU_PINS = tuple(p for p in VIENEU_PINS if not p.startswith(("onnxruntime==", "numpy=="))) + INTEL_MAC_PINS
 
 
 def _short_label(value):

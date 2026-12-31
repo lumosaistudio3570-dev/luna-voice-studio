@@ -5,7 +5,7 @@ from pathlib import Path
 from ...core.paths import CACHE, RUNTIMES, MODELS
 from ...core.private_python import ensure_private_python312, runtime_python
 from ...core.process_manager import JsonLineWorker, performance_worker_env
-from .provider import VieNeuProvider, VIENEU_MODEL_REPO, VIENEU_MODEL_FILES, VIENEU_CODEC_REPO, VIENEU_CODEC_FILES
+from .provider import VieNeuProvider, VIENEU_MODEL_REPO, VIENEU_MODEL_FILES, VIENEU_CODEC_REPO, VIENEU_CODEC_FILES, INTEL_MAC, INTEL_MAC_PINS
 
 VERSION = '3.5.0'
 NANO_REPO = 'pnnbao-ump/VieNeu-TTS-v3-Nano'
@@ -38,7 +38,7 @@ class ExpansionProvider:
         if py.resolve()!=self.runtime.resolve(): raise RuntimeError('Sai thư mục cài VieNeu mở rộng.')
         self.shutdown()
         if VieNeuProvider._sdk_version(py)!=VERSION or not VieNeuProvider._tokenizers_ok(py):
-            VieNeuProvider._pip(py,['install','--disable-pip-version-check','--prefer-binary','--index-url','https://pypi.org/simple','vieneu=='+VERSION,'tokenizers>=0.20,<1'],timeout=5400)
+            VieNeuProvider._pip(py,['install','--disable-pip-version-check','--prefer-binary','--index-url','https://pypi.org/simple','vieneu=='+VERSION,'tokenizers>=0.20,<1',*(INTEL_MAC_PINS if INTEL_MAC else ())],timeout=5400)
         if VieNeuProvider._sdk_version(py)!=VERSION: raise RuntimeError('Cài VieNeu không thành công.')
         self.settings.set('vieneu350_runtime_ready',True)
     def _call(self,payload,offline=False,timeout=3600):

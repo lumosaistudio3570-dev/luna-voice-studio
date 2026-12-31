@@ -13,7 +13,7 @@ Biến văn bản thành giọng nói, chạy ngay trên máy bạn. Dùng cho *
 
 ## Tải về
 
-Bộ cài nằm ở mục [Releases](../../releases) và ở [trang LUNA Voice Studio](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-voice-studio).
+Bộ cài nằm ở [trang LUNA Voice Studio](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-voice-studio): đăng nhập miễn phí rồi tải. Kho này chứa toàn bộ mã nguồn, bạn cũng có thể tự đóng gói.
 
 | Máy | Tệp |
 |---|---|
@@ -83,7 +83,7 @@ Báo lỗi ở mục [Issues](../../issues), nhớ ghi hệ điều hành và ph
 
 LUNA Voice Studio reads text aloud on your own computer. Text never leaves the machine; the internet is only needed to download speech engines and voices.
 
-- **Install:** get the Windows `.exe` or the macOS `.dmg` (Apple Silicon or Intel) from [Releases](../../releases). Neither is code-signed. On macOS, allow the first launch in System Settings > Privacy & Security > Open Anyway. Compare the SHA-256 first.
+- **Install:** get the Windows `.exe` or the macOS `.dmg` (Apple Silicon or Intel) from the [LUNA page](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-voice-studio) (free sign-in), or build it from this repository. Neither is code-signed. On macOS, allow the first launch in System Settings > Privacy & Security > Open Anyway. Compare the SHA-256 first.
 - **From source:** `pip install -r requirements-runtime.txt`, then `python voice_main.py`.
 - **Command line:** `python voice_main.py --doc text.txt --giong "Heart" --ra out.wav`
 - **macOS limits:** voice cloning and built-in system voices are Windows only for now.
