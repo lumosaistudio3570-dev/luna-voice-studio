@@ -70,6 +70,7 @@ python voice_main.py --doc bai.txt --giong "An Nhiên" --ra bai.wav
 Mã của LUNA: [MIT](LICENSE). Phần này **không** bao gồm bộ xử lý giọng và giọng, chúng được tải riêng và giữ giấy phép riêng:
 
 - Bộ xử lý: [Piper](https://github.com/OHF-Voice/piper1-gpl) (GPL-3.0), VieNeu, [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx), ZeroTTS, Supertonic, [VOICEVOX](https://github.com/VOICEVOX/voicevox_engine). Trên Mac còn có [python-build-standalone](https://github.com/astral-sh/python-build-standalone).
+- Dùng giọng VOICEVOX thì phải ghi nguồn, ví dụ `VOICEVOX:ずんだもん`.
 - Giọng: mỗi giọng một giấy phép. Có giọng cấm dùng thương mại, có giọng chưa xác minh được quyền của người có giọng nói gốc. Kiểm tra trước khi dùng cho video kiếm tiền hay quảng cáo.
 - Chỉ nhân bản giọng của chính bạn, hoặc của người đã đồng ý.
 
