@@ -798,7 +798,7 @@ def _pip_install(exe: Path, packages: list[str], *, index_url: str | None = None
     cache = _runtimes_root() / "cache" / "pip"
     cache.mkdir(parents=True, exist_ok=True)
     args = [
-        exe, "-m", "pip", "install", "--disable-pip-version-check", "--no-input",
+        exe, "-m", "pip", "install", "--disable-pip-version-check", "--no-warn-script-location", "--no-input",
         "--retries", "8", "--timeout", "90", "--prefer-binary", "--upgrade-strategy", "only-if-needed",
         "--cache-dir", cache,
     ]

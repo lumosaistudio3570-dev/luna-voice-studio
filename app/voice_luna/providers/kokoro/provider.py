@@ -134,7 +134,9 @@ class KokoroProvider:
                 if progress:progress(4,6,"Cài thư viện Kokoro ONNX vào runtime riêng")
                 # Chỉ cần G2P tiếng Trung. Gói [ja] kéo pyopenjtalk (không có wheel Windows/Python 3.12 nên
                 # build lỗi) và [en] kéo torch ~250 MB không dùng tới → cài đúng phần cần, nhẹ và chắc chắn.
-                base=[str(py),"-m","pip","install","--disable-pip-version-check",
+                # --no-warn-script-location: không cho pip dò từng thư mục trong PATH. Máy cài Node.js bằng Scoop có thư mục
+                # nối trong PATH; khi LUNA được mở từ bộ cài, Windows chặn đọc nó và pip báo lỗi WinError 448.
+                base=[str(py),"-m","pip","install","--disable-pip-version-check","--no-warn-script-location",
                     "--retries","4","--timeout","60","--upgrade","--prefer-binary","--only-binary",":all:"]
                 cp=self._run(base+["kokoro-onnx==0.4.9","misaki[zh]==0.9.4","soundfile"],3600)
                 if cp.returncode!=0:
@@ -172,7 +174,7 @@ class KokoroProvider:
         if os.environ.get("LUNA_OFFLINE_RELEASE")=="1":raise RuntimeError("Offline Kokoro Vietnamese runtime missing")
         if progress:progress(1,3,"Cài bộ đọc tiếng Việt Kokoro")
         cp=self._run([
-            str(py),"-m","pip","install","--upgrade",
+            str(py),"-m","pip","install","--disable-pip-version-check","--no-warn-script-location","--upgrade",
             VI_VIG2P_PIN,VI_TORCH_PIN
         ],3600)
         if cp.returncode!=0:

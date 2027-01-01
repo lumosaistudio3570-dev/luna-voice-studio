@@ -32,7 +32,7 @@ class PiperProvider:
         ok,_=test_import(py,'piper')
         if not ok:
             if progress:progress(1,2,'Cài Piper engine (chỉ lần đầu)')
-            cp=subprocess.run([str(py),'-m','pip','install','--disable-pip-version-check','piper-tts==1.4.2'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=2400,creationflags=CREATE_NO_WINDOW if os.name=='nt' else 0,shell=False)
+            cp=subprocess.run([str(py),'-m','pip','install','--disable-pip-version-check','--no-warn-script-location','piper-tts==1.4.2'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',timeout=2400,creationflags=CREATE_NO_WINDOW if os.name=='nt' else 0,shell=False)
             if cp.returncode!=0:
                 raise RuntimeError('Không cài được Piper Voice runtime: '+(cp.stdout or '')[-4000:])
             ok,msg=test_import(py,'piper')

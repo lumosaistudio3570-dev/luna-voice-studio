@@ -51,6 +51,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Kiểm các lệnh cài bộ giọng
+        env: { PYTHONUTF8: '1' }
+        run: python tests/kiem_lenh_cai.py
       - name: Tải và đọc thử từ mã nguồn
         env: { PYTHONUTF8: '1' }
         run: python tests/thu_giong.py ket-qua

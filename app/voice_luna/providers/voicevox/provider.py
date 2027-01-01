@@ -138,7 +138,7 @@ class VoiceVoxProvider:
         py=ensure_private_python312("voicevox_tools")
         test=subprocess.run([str(py),"-c","import py7zr"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,creationflags=CREATE_NO_WINDOW if os.name=="nt" else 0)
         if test.returncode!=0:
-            cp=subprocess.run([str(py),"-m","pip","install","--disable-pip-version-check","py7zr"],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,creationflags=CREATE_NO_WINDOW if os.name=="nt" else 0,timeout=1200)
+            cp=subprocess.run([str(py),"-m","pip","install","--disable-pip-version-check","--no-warn-script-location","py7zr"],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,creationflags=CREATE_NO_WINDOW if os.name=="nt" else 0,timeout=1200)
             if cp.returncode!=0:raise RuntimeError("Không cài được bộ giải nén VOICEVOX: "+cp.stdout[-3500:])
         return py
 

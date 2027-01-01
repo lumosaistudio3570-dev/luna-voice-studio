@@ -63,7 +63,9 @@ Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; Mở qua Explorer: chương trình do Setup mở trực tiếp sẽ mang theo RedirectionGuard của Setup, Windows chặn nó đọc
+; thư mục nối do người dùng tạo (ví dụ Scoop) và việc cài bộ giọng báo lỗi WinError 448.
+Filename: "{win}\explorer.exe"; Parameters: """{app}\{#AppExe}"""; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 ; Chỉ dọn file tạm do chương trình tạo trong thư mục cài; KHÔNG xóa audio, workspace hay giọng đã tải của khách.

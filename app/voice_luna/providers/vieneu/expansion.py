@@ -38,7 +38,7 @@ class ExpansionProvider:
         if py.resolve()!=self.runtime.resolve(): raise RuntimeError('Sai thư mục cài VieNeu mở rộng.')
         self.shutdown()
         if VieNeuProvider._sdk_version(py)!=VERSION or not VieNeuProvider._tokenizers_ok(py):
-            VieNeuProvider._pip(py,['install','--disable-pip-version-check','--prefer-binary','--index-url','https://pypi.org/simple','vieneu=='+VERSION,'tokenizers>=0.20,<1',*(INTEL_MAC_PINS if INTEL_MAC else ())],timeout=5400)
+            VieNeuProvider._pip(py,['install','--disable-pip-version-check','--no-warn-script-location','--prefer-binary','--index-url','https://pypi.org/simple','vieneu=='+VERSION,'tokenizers>=0.20,<1',*(INTEL_MAC_PINS if INTEL_MAC else ())],timeout=5400)
         if VieNeuProvider._sdk_version(py)!=VERSION: raise RuntimeError('Cài VieNeu không thành công.')
         self.settings.set('vieneu350_runtime_ready',True)
     def _call(self,payload,offline=False,timeout=3600):

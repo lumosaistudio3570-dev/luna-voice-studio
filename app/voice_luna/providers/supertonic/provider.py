@@ -81,7 +81,7 @@ class SupertonicProvider:
         if not self._runtime_ok(py):
             if progress: progress(1,3,"Cài Supertonic 3 ONNX (chỉ lần đầu)")
             cp=subprocess.run(
-                [str(py), "-m", "pip", "install", "--disable-pip-version-check", "--upgrade", SDK_PIN],
+                [str(py), "-m", "pip", "install", "--disable-pip-version-check", "--no-warn-script-location", "--upgrade", SDK_PIN],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                 encoding="utf-8", errors="replace", timeout=2400,
                 creationflags=CREATE_NO_WINDOW if os.name=="nt" else 0, shell=False,

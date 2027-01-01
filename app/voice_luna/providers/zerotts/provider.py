@@ -71,7 +71,7 @@ class ZeroTTSProvider:
             logs=[]
             for spec in (SDK_PIN, SDK_FALLBACK_URL):
                 cp=subprocess.run(
-                    [str(py), "-m", "pip", "install", "--disable-pip-version-check", "--upgrade", spec, "tokenizers>=0.20,<1"],
+                    [str(py), "-m", "pip", "install", "--disable-pip-version-check", "--no-warn-script-location", "--upgrade", spec, "tokenizers>=0.20,<1"],
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                     encoding="utf-8", errors="replace", timeout=2400,
                     creationflags=CREATE_NO_WINDOW if os.name=="nt" else 0, shell=False,
