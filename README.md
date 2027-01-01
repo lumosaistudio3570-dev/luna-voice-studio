@@ -18,7 +18,7 @@ Bộ cài nằm ở [trang LUNA Voice Studio](https://luna-ai-market.luna-ai-mar
 | Máy | Tệp |
 |---|---|
 | Windows 10 (1809+), 11, 64 bit | `LUNA_Voice_Studio_…_Setup.exe` |
-| Mac chip M (Apple silicon) | Chưa đăng vì chưa thử được. Bạn có thể tự đóng gói từ mã nguồn |
+| Mac chip M (Apple silicon), macOS 15 trở lên | `LUNA_Voice_Studio_…_macOS_Apple-Silicon.dmg` |
 | Mac chip Intel, macOS 15 trở lên | `LUNA_Voice_Studio_…_macOS_Intel.dmg` |
 
 **Hai bộ cài đều chưa có chữ ký số.** Windows sẽ hiện "Windows protected your PC". Trên Mac, mở lần đầu sẽ bị chặn: vào System Settings > Privacy & Security, bấm **Open Anyway**. Hãy so mã SHA-256 trước, và đừng tắt lớp bảo vệ của máy.
@@ -84,7 +84,7 @@ Báo lỗi ở mục [Issues](../../issues), nhớ ghi hệ điều hành và ph
 
 LUNA Voice Studio reads text aloud on your own computer. Text never leaves the machine; the internet is only needed to download speech engines and voices.
 
-- **Install:** get the Windows `.exe` or the macOS `.dmg` (Intel for now; the Apple silicon build is untested, so build it yourself) from the [LUNA page](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-voice-studio) (free sign-in), or build it from this repository. Neither is code-signed. On macOS, allow the first launch in System Settings > Privacy & Security > Open Anyway. Compare the SHA-256 first.
+- **Install:** get the Windows `.exe` or the macOS `.dmg` (Apple silicon or Intel) from the [LUNA page](https://luna-ai-market.luna-ai-market.workers.dev/product/luna-voice-studio) (free sign-in), or build it from this repository. Neither is code-signed. On macOS, allow the first launch in System Settings > Privacy & Security > Open Anyway. Compare the SHA-256 first.
 - **From source:** `pip install -r requirements-runtime.txt`, then `python voice_main.py`.
 - **Command line:** `python voice_main.py --doc text.txt --giong "Heart" --ra out.wav`
 - **macOS limits:** voice cloning and built-in system voices are Windows only for now.
